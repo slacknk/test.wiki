@@ -158,7 +158,3 @@
 
 [[ScummVM|68GAMES0SCUMMVM]]
 
-#### Games/Native
-
-* 2017 [[Wonder Boy: The Dragon's Trap|70GAMES01_WB-DT]]
-
