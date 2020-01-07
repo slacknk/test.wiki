@@ -105,3 +105,11 @@ mint-x-icons (1.4.2) sonya; urgency=medium
 $ wget -qO- https://raw.githubusercontent.com/linuxmint/mint-x-icons/master/debian/changelog | head -1 | sed -e 's|.*(||' -e 's|).*||' 
 1.4.2
 ```
+
+* Удалим символы до и после кавычек " :
+```
+$ cat genesisplus-gx.git/libretro/libretro.c |grep library_version
+   info->library_version = "v1.7.4" GIT_VERSION;
+$ cat genesisplus-gx.git/libretro/libretro.c |grep library_version |sed -e 's|.*"\([^"]*\)".*|\1|'
+v1.7.4
+```
