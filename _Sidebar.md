@@ -74,9 +74,9 @@
 [[SlackBASED|21BASED]]
 
 [[SlackNEWS|22NEWS]]
+[[SlackLOGO|24LOGO]]
 
 [[Ресурсы в Интернете|23LINKS]]
-
 
 ## Углубляемся: [[Разное|59DRAFT]]
 
