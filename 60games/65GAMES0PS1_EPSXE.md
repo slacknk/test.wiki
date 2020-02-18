@@ -6,12 +6,12 @@
 [![](https://s20.postimg.cc/xjfv3qt9l/screen-180102-212541.png)](https://postimg.cc/image/xjfv3qt9l/)
 [![](https://s20.postimg.cc/44a6uq9ah/screen-180102-212732.png)](https://postimg.cc/image/44a6uq9ah/)
 
+
 ## Установка
 Скачиваете, распаковываете, проходите в каталог в который распаковали и запускаете 
 ```
 ./epsxe*
 ```
-
 ### libtinfo - ePSXe v2.0.5 Linux x64
 Для запуска скорей всего потребуется данная библиотека (ePSXe v2.0.5 Linux x64).
 
@@ -30,3 +30,17 @@
 1. Загружаем исходники: [ncurses](https://ftp.gnu.org/pub/gnu/ncurses/) (5.7).
 1. Собираем: `./configure --prefix=/usr --with-shared --with-termlib --without-normal --without-debug && make`
 1. и с правами root: `# cp lib/libtinf* /usr/lib`
+
+## Настройка
+
+### Overscan
+* Config - Video - Misc: Overscan
+что бы отключить данное в Overscan Top и Bottom прописываем: `0`, перезапускаем эмулятор - проверяем.
+
+### Быстрая работа эмулятора
+В первую очередь проходим в Options - CPU Overclocking и выставляем `1`.
+
+Если часто пользуетесь паузой игрового процесса через работу эмулятора - клавишей Esc, то наверняка могли заметить, что при дефолтных настройках игра начинает как-то быстро работать, здесь помочь могут настройки звукового плагина, выставим следующие:
+* Config - Sound - ePSXe SPU Core:
+  * Sound Latency: 0: 500ms
+  * Sound Effects: 1: Sound but no reverb/filters

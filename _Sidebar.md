@@ -158,3 +158,5 @@
 
 [[ScummVM|68GAMES0SCUMMVM]]
 
+[[Shovel Knight|69GAMES2MULTI_ShKn]]
+
