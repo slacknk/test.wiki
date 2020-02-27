@@ -25,6 +25,11 @@ SteelSeries Stratus Duo# dmesg | tail -n 20
 [66197.587437] hid-generic 0003:1038:1430.0072: hiddev0,hidraw1: USB HID v1.11 Device [SteelSeries Stratus Duo] on usb-0000:00:14.0-4.7/input2
 ```
 
+```
+udev$ udevadm info -q all -n /dev/input/js0
+udev$ udevadm info --attribute-walk --name /dev/input/js0
+```
+
 ### Частота опроса
 * https://gitlab.com/iankelling/evhz
 ```
