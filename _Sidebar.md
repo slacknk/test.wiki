@@ -147,7 +147,6 @@
 #### Games/Emulators
 ##### [[Multi-System|69GAMES0MULTI]]: [[Mednafen|69GAMES1MULTI_Mednafen]] | [[LibRetro|69GAMES1MULTI_LIBRETRO]]
 * [[EmulationStation|60GAMES0FRONTEND_ES]]
-* [[AntiMicro|60GAMES0ANTIMICRO]]
 
 * **Arcade**: [[MAME|67GAMES0ARCADE_MAME]]
 * **NES**: [[puNES|61GAMES0NES_PUNES]] | [[Nestopia UE|61GAMES1NES_NUE]] | [[FCEUX|61GAMES2NES_FCEUX]]
