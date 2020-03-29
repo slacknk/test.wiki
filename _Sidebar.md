@@ -142,12 +142,3 @@
 
 #### Bittorrent: [[clients|50SOFT0_WEB-BT]]
 * [[qBittorrent|50SOFT1_WEB-BT_qb]]
-
-
-#### Games/Emulators
-##### [[Multi-System|69GAMES0MULTI]]: [[Mednafen|69GAMES1MULTI_Mednafen]] | [[LibRetro|69GAMES1MULTI_LIBRETRO]]
-* [[EmulationStation|60GAMES0FRONTEND_ES]]
-
-* **NES**: [[puNES|61GAMES0NES_PUNES]] | [[Nestopia UE|61GAMES1NES_NUE]] | [[FCEUX|61GAMES2NES_FCEUX]]
-* **PS1**: [[PCSX-R|65GAMES0PS1_PCSX-R]] | [[ePSXe-Lin|65GAMES0PS1_EPSXE]] | [[ePSXe-Win (ePSXe-Win + WINE)|65GAMES1PS1_EPSXE-WIN]]
-
