@@ -137,13 +137,12 @@ Unknown database 'linuxhub_ru' [1049]
 * И по адресу http://localhost/ должна появиться страница форума.
   * И в принципе все, пароль к любому пользователю - admin
 
+* Добавим еще в автостарт запуск httpd и mysqld, в `/etc/rc.d/rc.local пропишем`:
+  * `sh /etc/rc.d/rc.mysqld start && sh /etc/rc.d/rc.httpd start`
+
 
 ### Полезные ссылки:
-
 * [How to configure Apache, MySQL and PHP on your Slackware machine](http://www.slackware.com/~mrgoblin/slackware-lamp2.php)
-
 * [How To Reset Your MySQL or MariaDB Root Password](https://www.digitalocean.com/community/tutorials/how-to-reset-your-mysql-or-mariadb-root-password)
-
 * [MariaDB: Table ‘mysql.user’ doesn’t exist](https://rtfm.co.ua/mariadb-table-mysql-user-doesnt-exist/)
-
 * [Установка MySQL на Slackware](https://docs.slackware.com/ru:howtos:databases:install_mysql_on_slackware)

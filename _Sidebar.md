@@ -41,8 +41,8 @@
 08BUILD1SBOPKG.md
 
 [[Компилирование ядра|08BUILD9KERNEL]]
-* [[kernel-4.6_slack14.2-32|08BUILD9KERNEL-14.2_4.6]]
-* [[kernel-3.10_slack14.2-32|08BUILD9KERNEL-14.2_3.10]]
+* [[4.6_slack14.2-32|08BUILD9KERNEL-14.2_4.6]]
+* [[3.10_slack14.2-32|08BUILD9KERNEL-14.2_3.10]]
 
 
 #### Дополнительная информация по различным пакетам
