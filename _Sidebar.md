@@ -107,13 +107,13 @@
 * [[Restart|41WM_FLUX--restart]]
 * [[Logout|41WM_FLUX--logout]]
 
-FMs
-* [[Thunar|56FM-THUNAR]]
-  * [[Thunar CA|56FM-THUNAR_CA]]
-  * [[Thunar Archive-plugin|56FM-THUNAR_Archives]]
-* [[PCManFM|56FM-PCMANFM]]
-  * [[PCManFM Actions|56FM-PCMANFM_ACTIONS]]
-  * [[PCManFM Install|56FM-PCMANFM_INSTALL]]
+* FMs
+  * [[Thunar|56FM-THUNAR]]
+    * [[Thunar CA|56FM-THUNAR_CA]]
+    * [[Thunar Archive-plugin|56FM-THUNAR_Archives]]
+  * [[PCManFM|56FM-PCMANFM]]
+    * [[PCManFM Actions|56FM-PCMANFM_ACTIONS]]
+    * [[PCManFM Install|56FM-PCMANFM_INSTALL]]
 
 #### Misc/XApps
 [[Tint2-panel|]]
