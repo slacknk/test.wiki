@@ -107,7 +107,7 @@
 * [[Restart|41WM_FLUX--restart]]
 * [[Logout|41WM_FLUX--logout]]
 
-#### FMs
+FMs
 * [[Thunar|56FM-THUNAR]]
   * [[Thunar CA|56FM-THUNAR_CA]]
   * [[Thunar Archive-plugin|56FM-THUNAR_Archives]]
