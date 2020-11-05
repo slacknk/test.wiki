@@ -84,16 +84,18 @@
 * [[Docker|30SERVER-DOCKER64_14.2]]
 * [[LAMP|31SERVER-LAMP_14.2]]
 
+
 ### Desktop
-#### WMs | [[Openbox|40WM_OB]]
+
+#### WMs
+##### [[Openbox|40WM_OB]]
 * [[menu.xml|40WM_OB-menu]]
 * [[rc.xml-applications|40WM_OB-rc_apps]]
 * [[rc.xml-keyboard|40WM_OB-rc_keyboard]]
 * [[rc.xml-mouse|40WM_OB-rc_mouse]]
 * [[Mount|40WM_OB-mount]]
 * [[Reboot|40WM_OB-off]]
-
-#### [[Fluxbox|41WM_FLUX]]
+##### [[Fluxbox|41WM_FLUX]]
 * [[init|41WM_FLUX-init]]
 * [[apps|41WM_FLUX-apps]]
 * [[menu|41WM_FLUX-menu]]
@@ -106,12 +108,12 @@
 * [[Logout|41WM_FLUX--logout]]
 
 #### FMs
-* [[Thunar|56FM-THUNAR]]
-  * [[Thunar CA|56FM-THUNAR_CA]]
-  * [[Thunar Archive-plugin|56FM-THUNAR_Archives]]
-* [[PCManFM|56FM-PCMANFM]]
-  * [[PCManFM Actions|56FM-PCMANFM_ACTIONS]]
-  * [[PCManFM Install|56FM-PCMANFM_INSTALL]]
+##### [[Thunar|56FM-THUNAR]]
+* [[Thunar CA|56FM-THUNAR_CA]]
+* [[Thunar Archive-plugin|56FM-THUNAR_Archives]]
+##### [[PCManFM|56FM-PCMANFM]]
+* [[PCManFM Actions|56FM-PCMANFM_ACTIONS]]
+* [[PCManFM Install|56FM-PCMANFM_INSTALL]]
 
 #### Misc/XApps
 [[Tint2-panel|]]
