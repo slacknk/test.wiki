@@ -136,8 +136,7 @@ Unknown database 'linuxhub_ru' [1049]
 ```
 * И по адресу http://localhost/ должна появиться страница форума.
   * И в принципе все, пароль к любому пользователю - admin
-
-* Добавим еще в автостарт запуск httpd и mysqld, в `/etc/rc.d/rc.local пропишем`:
+* Добавим еще в автостарт запуск httpd и mysqld, в `/etc/rc.d/rc.local` пропишем:
   * `sh /etc/rc.d/rc.mysqld start && sh /etc/rc.d/rc.httpd start`
 
 

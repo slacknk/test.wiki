@@ -2,7 +2,7 @@
 
 Последняя версия дистрибутива доступна для загрузки через различные зеркала , в том числе и через BitTorrent. 
 *** 
-> Примечание. В свое время когда-то Патрик просил не грузить основной сервер и загружать из зеркал, так что лучше загружаем через какое-либо зеркало, н-р: [OSU Open Source Lab: osuosl.org](http://slackware.osuosl.org/) или [mirror.yandex.ru](http://mirror.yandex.ru/slackware/slackware-iso/), или же тянем через bittorrent.
+> Примечание. В свое время когда-то Патрик просил не грузить основной сервер и загружать из зеркал, так что лучше загружаем через какое-либо зеркало, н-р: [OSU Open Source Lab (osuosl.org)](http://slackware.osuosl.org/) или [Yandex Linux mirror (mirror.yandex.ru)](http://mirror.yandex.ru/slackware/slackware-iso/), или же тянем через bittorrent.
 ***
 
 
