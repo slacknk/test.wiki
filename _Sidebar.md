@@ -107,9 +107,11 @@
 
 #### FMs
 * [[Thunar|56FM-THUNAR]]
-* [[Thunar CA|56FM-THUNAR_CA]]
-* [[Thunar Archive-plugin|56FM-THUNAR_Archives]]
-* [[PCManFM]]
+  * [[Thunar CA|56FM-THUNAR_CA]]
+  * [[Thunar Archive-plugin|56FM-THUNAR_Archives]]
+* [[PCManFM|56FM-PCMANFM]]
+  * [[PCManFM Actions|56FM-PCMANFM_ACTIONS]]
+  * [[PCManFM Install|56FM-PCMANFM_INSTALL]]
 
 #### Misc/XApps
 [[Tint2-panel|]]
@@ -121,6 +123,8 @@
 * [[Skippy-XD|45WMS1skippyxd]]
 * [[MyRuLib|54MISC1-MyRuLib]]
 * [[SED|55MISC-SED]]
+* [[rsvg-convert|55MISC-librsvg]]
+* [[X11RandR|55MISC-xrandr]]
 
 #### Media
 * [[DeaDBeeF|51AUDIO-DDB]]
