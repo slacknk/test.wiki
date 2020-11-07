@@ -30,6 +30,7 @@
 1. [Slackware Linux Graphics](http://slackware-linux-graphics.blogspot.ru/)
 1. [Создание минимального CD Slackware](http://unixforum.org/index.php?s=c6fb2114f3593e7d88dc23ebe3c38730&showtopic=135998&view=findpost&p=1252280) и сами образы на основе релизов от AlienBOB: [slackware-mini-install.iso](http://www.slackware.com/~alien/slackboot/mini/)
 1. [dobbage](https://github.com/vbatts/dobbage) - Slackware package viewer
+1. [Slackware жив!](https://slackware-alive.ru/slackware-alive/) - Блог про Slackware
 
 
 ##### Что бы такого почитать еще из "печатной" продукции кроме SlackBook?

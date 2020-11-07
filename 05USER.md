@@ -44,11 +44,20 @@ PATH=$PATH:/sbin/
 ##### Автологин в ttyX
 Внимание! Предложенное в той или иной мере актуально для домашней машины и наверно не более, т.к. теперь тот кто запустит систему - получит доступ к ресурсам прописанного пользователя. Кто ставил в виртуалку то же наверняка захочет автологина в терминале, если пользуется консолью для всяких инструментов.
 
-В /etc/inittab заменяем:
+В `/etc/inittab` заменяем: `c1:12345:respawn:/sbin/agetty --noclear 38400 tty1 linux`
+* на `c1:12345:respawn:/sbin/agetty -a USER_name --noclear 38400 tty1 linux`
 
-    c1:12345:respawn:/sbin/agetty --noclear 38400 tty1 linux
-    
-на
+Можно еще не правя системные файлы, касательно `inittab`, поступить прописав в `/etc/rc.d/rc.local`:
+```
+/sbin/agetty --noclear --autologin _USER_ tty12 &
+```
 
-    c1:12345:respawn:/sbin/agetty -a USER_name --noclear 38400 tty1 linux
-
+а для startx (если потом еще и графику хотите) для пользователя в `/home/_USER/.bash_profile`:
+```
+[ -z "$DISPLAY" ] && [ $(tty) == /dev/tty12 ] && startx
+```
+Что бы просто попробовать не перезагружая систему, вот так советовал бы в tty1 под root попробовать:
+```
+# setsid agetty --noclear --autologin _USER_ tty12 
+```
+* [Error trying to run agetty in a runit based linux installation](https://unix.stackexchange.com/questions/338214/error-trying-to-run-agetty-in-a-runit-based-linux-installation)
