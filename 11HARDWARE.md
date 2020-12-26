@@ -19,12 +19,47 @@
 * `alsamixer` - настройка уровня громкости и прочее 
 * `alsactl init` - автоопрделение карточки
 * `alsactl store` - cохранение настроек, что бы они после перезагрузки системы были сохранены
+* `amixer set Capture nocap` - выключение микрофона
+
+
+#### PulseAudio
+* [PulseAudio](https://wiki.archlinux.org/index.php/PulseAudio_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)) [ArchWiki]
+
+* Просто запуск: `start-pulseaudio-x11`
+* Установим звук на 100%: `/usr/bin/pactl set-sink-volume 0 100%`
+* Выключим микрофон:  `/usr/bin/pactl set-source-mute 1 1`
+* Аналогично, что бы качелек не было в pavucontrol уровня вибраций, изменения громкости:
+  * `/usr/bin/pactl set-source-mute 1 1
+
+##### WM
+Запуск в WM: `pulseaudio --start && pulseaudio --kill && pulseaudio --start`
+* совет по запуску в WM именно такой, потому если не так, как было замечено, alsa-какой-нибудь плеер если не умеет программно звук крутить и не умеет PA, он крутит системный звук и это нигде не отображается (проверенно в Ob без PyXDG).
+
+Если в отдельных X-приложениях нет звука, обратимся к `/usr/bin/start-pulseaudio-x11` и там строчка:
+* `/usr/bin/pactl load-module module-x11-publish "display=$DISPLAY" > /dev/null`
+* замечено, если `tor-browser_9.0.10` запускать в WM - нет звука, добавьте строчку 
+* `/usr/bin/pactl load-module module-x11-publish "display=$DISPLAY" &` и звук в tor-browser будет
+
+
+##### Client-Server
+Допустим у нас имеется ПК-1 с pulseaudio и колонками (server), и ПК-2 без колонок (client), но с pulse - сделаем что бы звук выводился из ПК-2 через ПК-2.
+
+* Server: cделаем на ПК на котором колонки
+  * `$ pacmd list-modules |grep -A6 module-native-protocol-tcp`
+  * если ничего не покажет, то тогда только
+    * `$ pactl load-module module-native-protocol-tcp auth-anonymous=true`
+* Client: и ПК на котором нет колонок в 
+  * `~/.config/pulse/client.conf` или `/etc/pulse/client.conf` - прописываем:
+    * `default-server = _Local_IP_`
+
+и звук тут же перебросится, забавно что если процесс запущен, скажем DE каким-нибудь ничего перезапускать не надо, никакой демон запускать также не надо
+
 
 ##### Skype
 В последних версиях Skype работает через pulse (pulseaudio). По поводу pulse в skype AlienBOB отписался в своем блоге: 
 * [Skype drops support for ALSA](http://alien.slackbook.org/blog/skype-drops-support-for-alsa/) - [перевод](http://slackware.su/forum/index.php?topic=1471.0).
 
-Найти же pulse, как и skype можно в готовом виде в различных репозиториях или собрать через SBo. Но есть и другое решение, если неохота возиться с установкой и настройкой этого сервиса: 
+Найти же pulseaudio [14.1], как и skype можно в готовом виде в различных репозиториях или собрать через SBo. Но есть и другое решение, если неохота возиться с установкой и настройкой этого сервиса: 
 * поставить apulse (из репозиториев или через sbopkg)
 * и запустить skype: `apulse skype`
 

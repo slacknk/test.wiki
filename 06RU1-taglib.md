@@ -1,5 +1,67 @@
 #### mp3-теги содержащие кириллицу в нестандартной кодировке
-Есть проект, который осуществляет поддержку патчей для taglib: [RusXMMS](http://rusxmms.sourceforge.net). Наша задача наложить их патчи на иходники пакета, т.е. мы пропатчим taglib для русских тегов mp3 отличных от utf-8 для плееров Amarok, Clementine, Qmmp &etc, т.е. те которые обращаются к taglib для прочитывания информации из mp3-тегов.
+Была аналогичная проблема на *ubuntu-14.04* (linuxmint-17) с taglib-rusxmms (1.9.1-2), а все из-за того что
+ *  04 Nov 2013 taglib_1.9.1-1: [Drop RusXMMS flavour (libtag1-rusxmms package)](http://metadata.ftp-master.debian.org/changelogs/main/t/taglib/taglib_1.9.1-2.1_changelog)
+
+Задача свелась к наложению патчей от [RusXMMS](http://rusxmms.sourceforge.net) на имеющиеся исходники пакета.
+```
+$ sudo apt-get build-dep taglib
+$ mkdir /tmp/taglib-rusxmms/
+$ cd /tmp/taglib-rusxmms/
+$ wget -c http://darksoft.org/files/rusxmms/patches/taglib-csa10.tar.bz2
+$ tar -xvf taglib-csa10.tar.bz2 -p -C ./
+```
+затем были загружены исходники по которым в ubuntu/deb собирался `taglib` (необходимо что бы src-репозиторий был подключен) и прописаны патчи, которые мы загрузили и распаковали:
+```
+$ cd /tmp/taglib-rusxmms/
+$ apt-get source taglib
+
+$ echo taglib-1.9.1-ds-rusxmms.patch >> /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/series
+$ cp -av taglib/taglib-1.9.1-ds-rusxmms.patch /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/ 
+
+$ echo taglib-1.9.1-ds-rusxmms-enforce.patch >> /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/series 
+$ cp -av taglib/taglib-1.9.1-ds-rusxmms-enforce.patch /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/
+```
+Укажем различные внесенные изменения:
+ * `cd /tmp/taglib-rusxmms/taglib-1.9.1 && dch -i`
+можно, например, здесь подправить билд на 2csa10 и получить что-то вида `taglib (1.9.1-2csa10)`, ну и в * (изменениях) указать:
+   * `* taglib-csa10 < http://rusxmms.sourceforge.net >`
+Далее можно приступать к сборке и если сборка проходит, но в конце обрывается на
+```
+dpkg-buildpackage -rfakeroot
+...
+dpkg-gensymbols: предупреждение: появилось несколько новых символов в файле symbols: смотрите вывод diff ниже
+dpkg-gensymbols: предупреждение: некоторые символы или шаблоны исчезли из файла symbols: смотрите вывод diff ниже
+dpkg-gensymbols: предупреждение: debian/libtag1-vanilla/DEBIAN/symbols совпадает с debian/libtag1-vanilla.symbols не полностью
+
+...
+
+dh_makeshlibs: dpkg-gensymbols -plibtag1-vanilla -Idebian/libtag1-vanilla.symbols -Pdebian/libtag1-vanilla -edebian/libtag1-vanilla/usr/lib/x86_64-linux-gnu/libtag.so.1.14.0
+ returned exit code 1
+make: *** [binary] Ошибка 1
+dpkg-buildpackage: ошибка: fakeroot debian/rules binary возвратил код ошибки 2
+```
+в этом случае можно попробовать удалить `debian/libtag1-vanilla.symbol` с которым идет конфликт
+ * `rm -v /tmp/taglib-rusxmms/taglib-1.9.1/debian/libtag1-vanilla.symbol`
+   * перед удалением конечно же заново перезагрузите дерево сборки (`apt-get source taglib`) и пропишите патчи (действия выше) и сборка пройдет!
+     * `dpkg-buildpackage -rfakeroot`
+```
+libtag1c2a_1.9.1-2csa10_amd64.deb
+libtag1-dev_1.9.1-2csa10_amd64.deb
+libtag1-doc_1.9.1-2csa10_all.deb
+libtag1-vanilla_1.9.1-2csa10_amd64.deb
+libtagc0_1.9.1-2csa10_amd64.deb
+libtagc0-dev_1.9.1-2csa10_amd64.deb
+taglib_1.9.1-2csa10_amd64.changes
+taglib_1.9.1-2csa10.debian.tar.gz
+taglib_1.9.1-2csa10.dsc
+```
+Когда пакеты получите необязательно ставить все, достаточно установить конкретные:
+* `$ sudo dpkg -i /tmp/taglib-rusxmms/libtag1c2a_1.9.1-2csa10_amd64.deb /tmp/taglib-rusxmms/libtag1-vanilla_1.9.1-2csa10_amd64.deb`
+
+Если подобный способ получился в deb-подобном дистрибутиве, давайте подобное провернем в slackware и сравним так сказать.
+
+***
+И еще раз по порядку. Есть проект, который осуществляет поддержку патчей для taglib: [RusXMMS](http://rusxmms.sourceforge.net). Наша задача наложить их патчи на иходники пакета, т.е. мы пропатчим taglib для русских тегов mp3 отличных от utf-8 для плееров Amarok, Clementine, Qmmp &etc, т.е. те которые обращаются к taglib для прочитывания информации из mp3-тегов.
 
 * Стоит отметить еще есть немного другое решение в качестве использования другого плеера или просто поставьте/соберите плеер deadbeef / DeaDBeeF / 0xDEADBEEF (an audio player) - он не обращается к тегам через taglib, и не надо taglib патчить и пересобирать этот пакет (taglib), собранный Патриком.
   * `SBo-14.1 # sbopkg -Bki "deadbeef"`
@@ -78,4 +140,25 @@ patch -p1 --verbose < $CWD/taglib-1.10-ds-rusxmms.patch || exit 1
 ```
 patch -p1 --verbose < $CWD/taglib-1.9.1-ds-rusxmms.patch || exit 1
 patch -p1 --verbose < $CWD/taglib-1.9.1-ds-rusxmms-enforce.patch || exit 1
+```
+
+##### deb - taglib_1.9.1
+Для сравнение, как это все выглядет в Ubuntu-14.04-LTS / LinuxMint-17:
+```
+sudo apt-get build-dep taglib
+mkdir /tmp/taglib-rusxmms/
+cd /tmp/taglib-rusxmms/
+wget -c http://darksoft.org/files/rusxmms/patches/taglib-csa10.tar.bz2
+tar -xvf taglib-csa10.tar.bz2 -p -C ./
+cd /tmp/taglib-rusxmms/
+apt-get source taglib
+echo taglib-1.9.1-ds-rusxmms.patch >> /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/series
+cp -av taglib/taglib-1.9.1-ds-rusxmms.patch /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/ 
+echo taglib-1.9.1-ds-rusxmms-enforce.patch >> /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/series 
+cp -av taglib/taglib-1.9.1-ds-rusxmms-enforce.patch /tmp/taglib-rusxmms/taglib-1.9.1/debian/patches/
+rm -v /tmp/taglib-rusxmms/taglib-1.9.1/debian/libtag1-vanilla.symbol
+cd /tmp/taglib-rusxmms/taglib-1.9.1
+dch -i
+dpkg-buildpackage -rfakeroot
+sudo dpkg -i /tmp/taglib-rusxmms/libtag1c2a_*.deb /tmp/taglib-rusxmms/libtag1-vanilla_*.deb
 ```

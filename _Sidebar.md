@@ -79,6 +79,8 @@
 [[Ресурсы в Интернете|23LINKS]]
 
 ## Углубляемся: [[Разное|59DRAFT]]
+* [[BCM|58BCM]]
+
 
 ### Server | Развертывание сервера:
 * [[Docker|30SERVER-DOCKER64_14.2]]
@@ -120,6 +122,7 @@
 [[Conky|45WMS0conky|]]
 
 #### Misc
+* [[LO|55MISC-LO]]
 * [[debmirror|55MISC-debmirror]]
 * [[wmctrl|45WMS2wmctrl]]
 * [[Skippy-XD|45WMS1skippyxd]]
