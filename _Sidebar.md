@@ -61,7 +61,8 @@
 09PKGS9FONTS.md
 
 ### Другое
-10DISTUPGRADE.md
+[[Оборудование|10DISTUPGRADE]]
+
 11HARDWARE.md
 12LILO.md
 
