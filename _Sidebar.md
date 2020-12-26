@@ -61,9 +61,10 @@
 09PKGS9FONTS.md
 
 ### Другое
-[[Оборудование|10DISTUPGRADE]]
+10DISTUPGRADE
 
-11HARDWARE.md
+[[Оборудование|11HARDWARE]]
+
 12LILO.md
 
 [[Настройка часов|13DATE]]
