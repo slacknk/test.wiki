@@ -7,13 +7,12 @@
 
 
 ##### Существует ли версия для x86_64 и других платформ?
-
 Официально Slackware поддерживает x86, x86_64 (начиная с релиза 13.0), S/390 и ARM ([Slackware ARM](http://arm.slackware.com/)). Существуют также неофициальные версии дистрибутива для x86_64 и других платформ:
-
 * x86_64: [Bluewhite64 Linux](http://www.bluewhite64.com/), [Slamd64](http://slamd64.com/) ;
 * Macintosh/PowerPC: [Slackintosh](http://workaround.ch/) ;
 * SPARC: [Splack](http://www.splack.org/) ;
-* ARM: [ARMedslack](http://www.armedslack.org), [slarm64](http://www.slackware.ru/forum/viewtopic.php?t=2740) (aarch64 unofficial slackware)
+* ARM: [ARMedslack](http://www.armedslack.org), [SARPi](https://sarpi.fatdog.eu/), 
+* ARM64 (aarch64): [SARPi64](https://sarpi64.fatdog.eu/), [slarm64](http://www.slackware.ru/forum/viewtopic.php?t=2740) (aarch64 unofficial slackware)
 
 
 ##### А имеется ли образ slackware-current.iso (testing, pre-release) и где его можно скачать?

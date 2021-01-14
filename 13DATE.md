@@ -1,25 +1,24 @@
 ## Настройка часов BIOS
-
 выбираем свой часовой пояс и как у нас настроены системные часы (или будут настроены): 
-```
-# timeconfig
-```
+* `# timeconfig`
 
 Допустим у нас часы системные настроены на локальное время (не по UTC), получим точное время с одного из серверов 
 * `# ntpdate pool.ntp.org`
 
 Дальше уже выставляем в системное время из ntp (ntp-демон не запущен)
 ```
+     --localtime      the hardware clock is kept in local time
  -s, --hctosys        set the system time from the hardware clock
  -w, --systohc        set the hardware clock from the current system time
 ```
+
 Дальше уже выставляем в системное время из ntp (ntp-демон не запущен):
-* `# hwclock -w`
+* `# hwclock -w`, проверяем:
 ```
-проверяем:
-```
-# date
-# hwclock
+# date && hwclock && hwclock --localtime
+Чт янв 14 07:11:42 MSK 2021
+Чт 14 янв 2021 07:11:43  .356687 seconds
+Чт 14 янв 2021 04:11:43  .997234 seconds
 ```
 
 ### DualBoot

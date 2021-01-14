@@ -9,9 +9,9 @@
 ### WiFi: Broadcom (BCM)
 С этим WiFi известная проблемма и практически на всех дистрибутивах, но в то же время в slackware, как и на всех прочих есть решения, а именно:
 
-1. Дравер на уровне ядра , в 14.2 точно работает и проверялось с BCM4313, огонек на ноутбуке не работает и замечены были временами пропадания сети.
+1. Драйвер на уровне ядра , в 14.2 точно работает и проверялось с BCM4313, огонек на ноутбуке не работает и замечены были временами пропадания сети.
 1. [broadcom-sta](https://slackbuilds.org/repository/14.1/network/broadcom-sta/), драйвер этот ставите, blacklist сам заполняется (/etc/modprobe.d/b43_blacklist.conf), огонек горит корректно, но были замечены пропадания сети, хоть и NM информирует что все есть.
-1. [broadcom-wl](https://slackbuilds.org/repository/14.1/network/b43-firmware/) / b43-firmware, огонек не горит правильно, но это последний модуль на котором остановился, особо сильных глюков с сетью замечено не было, рекомендую.
+1. [broadcom-wl](https://slackbuilds.org/repository/14.1/network/b43-firmware/) (или b43-firmware), огонек не горит правильно, но это последний модуль на котором остановился, особо сильных глюков с сетью замечено не было, рекомендую.
 
 
 ### Звук: ALSA
@@ -23,13 +23,13 @@
 
 
 #### PulseAudio
-* [PulseAudio](https://wiki.archlinux.org/index.php/PulseAudio_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)) [ArchWiki]
+[PulseAudio](https://wiki.archlinux.org/index.php/PulseAudio_(%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)) [ArchWiki]
 
 * Просто запуск: `start-pulseaudio-x11`
 * Установим звук на 100%: `/usr/bin/pactl set-sink-volume 0 100%`
 * Выключим микрофон:  `/usr/bin/pactl set-source-mute 1 1`
 * Аналогично, что бы качелек не было в pavucontrol уровня вибраций, изменения громкости:
-  * `/usr/bin/pactl set-source-mute 1 1
+  * `/usr/bin/pactl set-source-mute 1 1`
 
 ##### WM
 Запуск в WM: `pulseaudio --start && pulseaudio --kill && pulseaudio --start`
