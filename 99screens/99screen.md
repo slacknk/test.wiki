@@ -1,2 +1,4 @@
-![](https://www.qbittorrent.org/img/os/slackware.png)
-![](99screens/salix141_mate181_topmenu_git_by_n_k_man_d8ceg3o-350t.jpg)
+:---:         |:---:  
+![](https://www.qbittorrent.org/img/os/slackware.png) | tetst
+tetst
+![](99screens/salix141_mate181_topmenu_git_by_n_k_man_d8ceg3o-350t.jpg) |
