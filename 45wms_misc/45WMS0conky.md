@@ -21,6 +21,7 @@ Conky - информативная утилита для мониторинга 
 * http://bbs.archlinux.org/viewtopic.php?id=39906&p=1
 * http://crunchbanglinux.org/forums/topic/59/my-conky-config/
 * http://forum.ubuntu.ru/index.php?topic=63273.0
+* http://www.ifxgroup.net/conky.htm
 
 ## hddtemp
 В Интернете можно найти не одно решение связанное с hddtemp для вывода температуры жеских дисков в conky
