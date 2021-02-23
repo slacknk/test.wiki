@@ -1,3 +1,9 @@
+##### Slackware64 14.1current14.2 KDE5
+|Screen |Desc.
+|-|- 
+|Jan 24, 2016 [![](99screens/201604-s64_141c2_kde5.jpg-250t)](99screens/201604-s64_141c2_kde5.png) | Slackware64 14.2_rc1 ([current](http://www.slackware.com/changelog/current.php?cpu=x86_64)) / KDE 5_16.03 [from Alien](http://alien.slackbook.org/blog/kde-5_16-03-for-slackware-current/) / upgrade system: [slackpkg+](http://alien.slackbook.org/blog/introducing-slackpkg-an-extension-to-slackpkg-for-3rd-party-repositories/) / plasmoid for temp.monitor: [Thermal Monitor](http://kde-look.org/content/show.php/Thermal+Monitor?content=170354)
+
+
 ##### Slackware-14.1 /Openbox 3.6.1 /Snes9x-gtk2
 |Screen |Desc.
 |-|- 
