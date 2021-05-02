@@ -64,9 +64,7 @@
 10DISTUPGRADE
 
 [[Оборудование|11HARDWARE]]
-
-12LILO.md
-
+[[LILO|12LILO]]
 [[Настройка часов|13DATE]]
 
 
