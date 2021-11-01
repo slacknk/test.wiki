@@ -74,8 +74,7 @@ initrd = /mnt/mint/initrd.img
 
 
 #### Восстановление
-Загружаемся с LiveCD/USB, какого-нибудь slack-based дистрибутива, н-р: [salixlive64-xfce-14.2.1.iso](https://salixos.org/download.html) или что-то в духе [slackware64-live-xfce-current.iso](https://slackware.nl/slackware-live/latest/)
-* Условие такое, что у нас на корне лежит настроенный `lilo.conf` и нам надо просто восстановить загрузчик
+Загружаемся с LiveCD/USB, какого-нибудь slack-based дистрибутива, н-р: [salixlive64-xfce-14.2.1.iso](https://salixos.org/download.html) или что-то в духе [slackware64-live-xfce-current.iso](https://slackware.nl/slackware-live/latest/). Условие такое, что у нас на корне лежит настроенный `lilo.conf` и нам надо просто восстановить загрузчик
 
 ```
 # mount /dev/nvme0n1p5 /mnt
@@ -89,3 +88,7 @@ initrd = /mnt/mint/initrd.img
 #### Изменяем картинку в загрузчике
 
 * [Replace Lilo Splash with Mayan Slackware 14.0](http://slackblogs.blogspot.ru/2012/10/replace-lilo-splash-with-mayan.html)
+
+
+#### ELILO
+* [Configuring ELILO with a generic kernel on Slackware 14.2](https://blog.paranoidpenguin.net/2016/07/configuring-elilo-with-a-generic-kernel-on-slackware-14-2/)
