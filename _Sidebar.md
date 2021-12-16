@@ -63,6 +63,7 @@
 ### Другое
 10DISTUPGRADE
 * [[Оборудование|11HARDWARE]]
+* [[Оборудование: HDD|11HARDWARE_HDD]]
 * [[LILO|12LILO]]
 * [[Настройка часов|13DATE]]
 
@@ -73,7 +74,9 @@
 
 [[SlackNEWS|22NEWS]]
 [[SlackLOGO|24LOGO]]
+
 * [[SlackSCREENS|99screen]]
+
 [[Ресурсы в Интернете|23LINKS]]
 
 ## Углубляемся: [[Разное|59DRAFT]]
