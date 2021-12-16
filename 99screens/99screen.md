@@ -2,7 +2,7 @@
 |-|- 
 ||
 |Jan 8, 2017| Slackware64-14.2_current / CSB
-|[![](201701-s142c64csb.jpg-250t)](99screens/201701-s142c64csb.png) |
+|[![](99screens/201701-s142c64csb.jpg-250t)](99screens/201701-s142c64csb.png) |
 || 
 || 
 |Jul 19, 2016|Slackware64 14.1-current-14.2 KDE5
