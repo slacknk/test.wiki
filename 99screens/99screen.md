@@ -1,11 +1,11 @@
 |Screen |Desc.
 |-|- 
 ||
-|Jan 8, 2017| Slackware64-14.2_current / CSB
-|[![](99screens/201701-s142c64csb.jpg-250t)](99screens/201701-s142c64csb.png) |
+|Jan 8, 2017| Slackware64-14.2_current /CSB
+|[![](99screens/201701-s142c64csb.jpg-250t)](99screens/201701-s142c64csb.png) |[Slackware64-current](http://www.slackware.com/changelog/current.php?cpu=x86_64) / [Cinnamon SlackBuilds](https://cinnamonslackbuilds.github.io/): `slackpkg install csb` / SlackBuilds to build and install the CINNAMON: [CinnamonSlackBuilds](https://github.com/CinnamonSlackBuilds/csb) / binary packages: [csb](http://slackware.uk/csb/)
 || 
 || 
-|Jul 19, 2016|Slackware64 14.1-current-14.2 KDE5
+|Jul 19, 2016|Slackware64-14.1_current-14.2 /KDE5
 |[![](99screens/201607-s64_141c2_kde5.jpg-250t)](99screens/201607-s64_141c2_kde5.png) | Slackware64 14.2_rc1 ([current](http://www.slackware.com/changelog/current.php?cpu=x86_64)) / KDE 5_16.03 [from Alien](http://alien.slackbook.org/blog/kde-5_16-03-for-slackware-current/) / upgrade system: [slackpkg+](http://alien.slackbook.org/blog/introducing-slackpkg-an-extension-to-slackpkg-for-3rd-party-repositories/) / plasmoid for temp.monitor: [Thermal Monitor](http://kde-look.org/content/show.php/Thermal+Monitor?content=170354)
 || 
 || 
