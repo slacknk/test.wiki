@@ -20,4 +20,4 @@ sbopkg -Bki google-droid-fonts
 Для корректного отображения символов на различных форумах и прочем необходимо установить: symbola-fonts
 * Arch: `ttf-symbola`
 * Debian: `ttf-ancient-fonts` ( sid: `fonts-symbola` )
-* и Slackware (_SBo): `symbola-font-ttf`
+* и Slackware (_SBo): `symbola-font-ttf` 
