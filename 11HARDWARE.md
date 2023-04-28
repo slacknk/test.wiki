@@ -1,4 +1,10 @@
 ## Оборудование и Slackware
+##### списки совместимого оборудования под Linux в частности
+* Список от [SuSE](http://en.opensuse.org/Hardware)
+* Список от [RHEL/CentOS](https://hardware.redhat.com/)
+  * Каталог совместимых [ноутбуков](http://www.linux-on-laptops.com/) 
+  * Каталог совместимых [принтеров](http://www.openprinting.org/printers) 
+  * Каталог совместимых [звуковых карт](http://www.alsa-project.org/main/index.php/Matrix:Main)
 
 
 ### Видео: NVidia-Optimus (Intel+NVidia)
@@ -6,9 +12,20 @@
 * http://docs.slackware.com/howtos:hardware:nvidia_optimus
 
 
-### WiFi: Broadcom (BCM)
-С этим WiFi известная проблемма и практически на всех дистрибутивах, но в то же время в slackware, как и на всех прочих есть решения, а именно:
+### WiFi: 
 
+#### Atheros AR9485 Wireless Network Adapter
+```
+# lspci -k
+...
+02:00.0 Network controller: Qualcomm Atheros AR9485 Wireless Network Adapter (rev 01)
+	Subsystem: Dell Device 0209
+	Kernel driver in use: ath9k
+```
+Завелось "из коробки". Проверено на slackware-14.1, debian-7, ubuntu-12.04/13.10/14.04. В общем, данный адаптер считается одним из самых беспроблемных
+
+#### Broadcom (BCM)
+С этим WiFi известная проблемма и практически на всех дистрибутивах, но в то же время в slackware, как и на всех прочих есть решения, а именно:
 1. Драйвер на уровне ядра , в 14.2 точно работает и проверялось с BCM4313, огонек на ноутбуке не работает и замечены были временами пропадания сети.
 1. [broadcom-sta](https://slackbuilds.org/repository/14.1/network/broadcom-sta/), драйвер этот ставите, blacklist сам заполняется (/etc/modprobe.d/b43_blacklist.conf), огонек горит корректно, но были замечены пропадания сети, хоть и NM информирует что все есть.
 1. [broadcom-wl](https://slackbuilds.org/repository/14.1/network/b43-firmware/) (или b43-firmware), огонек не горит правильно, но это последний модуль на котором остановился, особо сильных глюков с сетью замечено не было, рекомендую.

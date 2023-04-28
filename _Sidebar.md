@@ -46,10 +46,9 @@
 
 
 #### Дополнительная информация по различным пакетам
-[[KDE-5 в 14.x|09PKGS0KDE5]]
-
-[[MATE-1.X в 14.x|09PKGS0MATE]]
-
+* [[KDE-4 в 14.x|09PKGS0KDE4]]
+* [[KDE-5 в 14.x|09PKGS0KDE5]]
+* [[MATE-1.X в 14.x|09PKGS0MATE]]
 * [[VirtualBox и VBox Guest Additions|09PKGS1VBOX]]
 * [[VirtualBox и iTunes-windows|09PKGS1VBOX-ITUNESWIN]]
 
