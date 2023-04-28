@@ -57,9 +57,9 @@
 
 [[Темы и движки тем из 32 в 64|09PKGS2THEMESX32X64]]
 
-
 09PKGS3GAMES.md
-09PKGS9FONTS.md
+
+[[Шрифты|09PKGS9FONTS]]
 
 ### Другое
 10DISTUPGRADE
