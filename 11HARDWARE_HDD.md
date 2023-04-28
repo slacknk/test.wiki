@@ -47,6 +47,19 @@ hdd # hdparm -I /dev/sdb | grep Transport:
 	Transport:          Serial, ATA8-AST, SATA 1.0a, SATA II Extensions, SATA Rev 2.5, SATA Rev 2.6, SATA Rev 3.0
 ```
 
+* Вывод температуры жесткого диска
+
+Есть программа для вывода температуры HDD: `hddtemp`, но как оказалось можно и без нее, через `smartctl (smartmontools)`
+ ```
+# smartctl -A /dev/sdb | grep 'Temperature'
+194 Temperature_Celsius     0x0002   063   045   000    Old_age   Always       -       37 (Min/Max 20/55)
+```
+http://www.linuxquestions.org/questions/slackware-14/hddtemp-alternative-suggestions-884385/#post4375911%5B
+```
+smartctl -A /dev/sda | grep '194' | awk '{print $10}'
+smartctl -A /dev/sda | grep 'Temperature_Celsius' | awk '{print $10}'
+smartctl -A /dev/sda | awk '{if ($1 == 194) print $10}'
+```
 
 * Восстановление данных
 
