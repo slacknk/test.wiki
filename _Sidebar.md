@@ -64,6 +64,7 @@
 10DISTUPGRADE
 * [[Оборудование|11HARDWARE]]
 * [[Оборудование: HDD|11HARDWARE_HDD]]
+* [[Оборудование: RAM|11HARDWARE_RAM]]
 * [[LILO|12LILO]]
 * [[Настройка часов|13DATE]]
 

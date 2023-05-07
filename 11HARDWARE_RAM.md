@@ -1,0 +1,38 @@
+# RAM
+
+
+## DDR4
+* G.SKILL [DDR4-3200 CL14-14-14-34 1.35V 32GB (2x16GB)](https://www.gskill.com/search?keywords=F4-3200C14D-32) (Non-ECC / Samsung 2R)
+
+> [Does G.SKILL make ECC memory modules?](https://www.gskill.com/faq)
+>> Based on the JEDEC standard, DDR5 ICs used in DDR5 U-DIMM memory modules include on-die ECC support.
+>> Currently, DDR4/DDR3/DDR2/DDR U-DIMM memory modules do not have ECC support.
+>> Starting from March 2023, G.SKILL offers overclocked performance DDR5 R-DIMM memory modules, which has side-band ECC support, as well as on-die ECC included in DDR5 ICs (as defined in JEDEC standard).
+
+
+[![](https://i.stack.imgur.com/vTlFj.jpg)](https://superuser.com/questions/893560/how-do-i-tell-if-my-memory-is-ecc-or-non-ecc)
+
+
+## ECC
+Error correction code (ECC)
+* [MemTest86 - ECC Technical Details](https://www.memtest86.com/ecc.htm)
+* [ECC Memory & AMD’s Ryzen – A Deep Dive - Hardware Canucks](https://hardwarecanucks.com/cpu-motherboard/ecc-memory-amds-ryzen-deep-dive/)
+* [Неофициальная поддержка ECC (память с коррекцией ошибок) процессорами AMD](https://forum.ixbt.com/topic.cgi?id=8:26121)
+
+
+### Examples
+* Samsung [ECC UDIMM / ECC SODIMM](https://semiconductor.samsung.com/dram/module/ecc-udimm-ecc-sodimm/)
+  * [M391A2K43DB1-CWE](https://semiconductor.samsung.com/dram/module/ecc-udimm-ecc-sodimm/m391a2k43db1-cwe/)
+* Kingston [Server Premier](https://www.kingston.com/en/memory/server-premier/)
+  * [DDR4 3200MT/s ECC Unbuffered DIMM](https://www.kingston.com/en/memory/server-premier/ddr4-3200mts-ecc-unbuffered-dimm)
+  * KSM32ED8/32ME - [Micron](https://media.kingston.com/pcn/PCN_KSM32ED8_32ME_P.pdf) (Phase Out for End of Life)
+
+
+### Why
+* [Linus Torvalds On The Importance Of ECC RAM, Calls Out Intel's "Bad Policies" Over ECC](https://www.phoronix.com/news/Linus-Torvalds-ECC)
+
+
+### MSI
+* > [На МЯСных АМ4 платах ECC функционал не реализован. В отличии от ГИГи, Асуса, АсРока](https://forum.ixbt.com/topic.cgi?id=9:70435)
+  * [X470 GAMING PLUS] [MSI Support ECC](https://hardwarecanucks.com/forum/threads/ecc-memory-amds-ryzen-a-deep-dive-comment-thread.75041/page-8)
+
