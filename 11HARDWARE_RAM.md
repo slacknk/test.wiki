@@ -1,5 +1,19 @@
-# RAM
+# RAM - Random-access memory
 
+* [Why my two new memories have the exactly same serial numbers? :(](https://forums.macrumors.com/threads/why-my-two-new-memories-have-the-exactly-same-serial-numbers.1160134/)
+
+```
+# dmidecode --type memory
+# dmidecode --type 17
+# dmidecode --type 17 | grep 'Serial Number'
+# inxi -mxxx -z
+Memory:    RAM: total: 15.53 GiB used: 3.87 GiB (24.9%) 
+           Array-1: capacity: 16 GiB slots: 2 EC: None max module size: 8 GiB 
+           Device-1: JDIMM1 size: 8 GiB info: single-bank speed: 1600 MHz type: DDR3 detail: synchronous bus width: 64 bits 
+           total: 64 bits manufacturer: Samsung part-no: M471B1G73BH0-YK0 serial: <filter> 
+           Device-2: JDIMM2 size: 8 GiB info: single-bank speed: 1600 MHz type: DDR3 detail: synchronous bus width: 64 bits 
+           total: 64 bits manufacturer: Samsung part-no: M471B1G73BH0-YK0 serial: <filter> 
+```
 
 ## DDR4
 * G.SKILL [DDR4-3200 CL14-14-14-34 1.35V 32GB (2x16GB)](https://www.gskill.com/search?keywords=F4-3200C14D-32) (Non-ECC / Samsung 2R)
@@ -34,5 +48,5 @@ Error correction code (ECC)
 
 ### MSI
 * > [На МЯСных АМ4 платах ECC функционал не реализован. В отличии от ГИГи, Асуса, АсРока](https://forum.ixbt.com/topic.cgi?id=9:70435)
-  * [X470 GAMING PLUS] [MSI Support ECC](https://hardwarecanucks.com/forum/threads/ecc-memory-amds-ryzen-a-deep-dive-comment-thread.75041/page-8)
+  * [WARNING! X470 GAMING PLUS] [MSI Support ECC](https://hardwarecanucks.com/forum/threads/ecc-memory-amds-ryzen-a-deep-dive-comment-thread.75041/page-8)
 
