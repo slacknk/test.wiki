@@ -95,3 +95,30 @@ Setting reserved blocks percentage to 0% (0 blocks)
 ```
 
 Посмотрим результат: `# tune2fs -l /dev/sdaX`; После этого на разделе будет доступен выделенный объем.
+
+
+* Какая таблица разделов на носителе
+```
+# udisks --show-info /dev/sda
+# fdisk -l
+# sfdisk -l /dev/sda
+```
+```
+# blkid /dev/sda
+# blkid -o export /dev/sda
+```
+```
+# parted -l
+# parted /dev/sdc print
+```
+```
+# parted /dev/sdc p
+Ошибка: /dev/sdc: метка диска не определена
+Модель: Multi Flash Reader (scsi)                                         
+Диск /dev/sdc: 63,7MB
+Размер сектора (логич./физич.): 512B/512B
+Таблица разделов: unknown
+Флаги диска: 
+```
+
+

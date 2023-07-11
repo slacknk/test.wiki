@@ -6,6 +6,8 @@
 # dmidecode --type memory
 # dmidecode --type 17
 # dmidecode --type 17 | grep 'Serial Number'
+```
+```
 # inxi -mxxx -z
 Memory:    RAM: total: 15.53 GiB used: 3.87 GiB (24.9%) 
            Array-1: capacity: 16 GiB slots: 2 EC: None max module size: 8 GiB 
@@ -24,15 +26,25 @@ Memory:    RAM: total: 15.53 GiB used: 3.87 GiB (24.9%)
 >> Starting from March 2023, G.SKILL offers overclocked performance DDR5 R-DIMM memory modules, which has side-band ECC support, as well as on-die ECC included in DDR5 ICs (as defined in JEDEC standard).
 
 
+### DDR4-ECC/AM4
+https://community.amd.com/t5/processors/ryzen-5000-series-ecc-support/td-p/428780
+> AMD support was contacted.  After a second direct question it got answered:
+> "yes, Ryzen 5000 series will support ECC but it also depend on the motherboard please check with them."
+
+
+
 [![](https://i.stack.imgur.com/vTlFj.jpg)](https://superuser.com/questions/893560/how-do-i-tell-if-my-memory-is-ecc-or-non-ecc)
 
 
-## ECC
-Error correction code (ECC)
+
+## ECC - Error correction code
 * [MemTest86 - ECC Technical Details](https://www.memtest86.com/ecc.htm)
 * [ECC Memory & AMD’s Ryzen – A Deep Dive - Hardware Canucks](https://hardwarecanucks.com/cpu-motherboard/ecc-memory-amds-ryzen-deep-dive/)
 * [Неофициальная поддержка ECC (память с коррекцией ошибок) процессорами AMD](https://forum.ixbt.com/topic.cgi?id=8:26121)
 
+### Why
+* [Linus Torvalds On The Importance Of ECC RAM, Calls Out Intel's "Bad Policies" Over ECC](https://www.phoronix.com/news/Linus-Torvalds-ECC)
+* [ECC matters](https://news.ycombinator.com/item?id=25622322)[(realworldtech.com)](https://www.realworldtech.com/forum/?threadid=198497&curpostid=198647)
 
 ### Examples
 * Samsung [ECC UDIMM / ECC SODIMM](https://semiconductor.samsung.com/dram/module/ecc-udimm-ecc-sodimm/)
@@ -41,12 +53,6 @@ Error correction code (ECC)
   * [DDR4 3200MT/s ECC Unbuffered DIMM](https://www.kingston.com/en/memory/server-premier/ddr4-3200mts-ecc-unbuffered-dimm)
   * KSM32ED8/32ME - [Micron](https://media.kingston.com/pcn/PCN_KSM32ED8_32ME_P.pdf) (Phase Out for End of Life)
 
-
-### Why
-* [Linus Torvalds On The Importance Of ECC RAM, Calls Out Intel's "Bad Policies" Over ECC](https://www.phoronix.com/news/Linus-Torvalds-ECC)
-
-
 ### MSI
 * > [На МЯСных АМ4 платах ECC функционал не реализован. В отличии от ГИГи, Асуса, АсРока](https://forum.ixbt.com/topic.cgi?id=9:70435)
   * [WARNING! X470 GAMING PLUS] [MSI Support ECC](https://hardwarecanucks.com/forum/threads/ecc-memory-amds-ryzen-a-deep-dive-comment-thread.75041/page-8)
-
