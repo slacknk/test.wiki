@@ -44,14 +44,14 @@ https://community.amd.com/t5/processors/ryzen-5000-series-ecc-support/td-p/42878
 
 ### Why
 * [Linus Torvalds On The Importance Of ECC RAM, Calls Out Intel's "Bad Policies" Over ECC](https://www.phoronix.com/news/Linus-Torvalds-ECC)
-* [ECC matters](https://news.ycombinator.com/item?id=25622322)[(realworldtech.com)](https://www.realworldtech.com/forum/?threadid=198497&curpostid=198647)
+* [ECC matters](https://news.ycombinator.com/item?id=25622322) [(realworldtech.com)](https://www.realworldtech.com/forum/?threadid=198497&curpostid=198647)
 
 ### Examples
 * Samsung [ECC UDIMM / ECC SODIMM](https://semiconductor.samsung.com/dram/module/ecc-udimm-ecc-sodimm/)
   * [M391A2K43DB1-CWE](https://semiconductor.samsung.com/dram/module/ecc-udimm-ecc-sodimm/m391a2k43db1-cwe/)
 * Kingston [Server Premier](https://www.kingston.com/en/memory/server-premier/)
   * [DDR4 3200MT/s ECC Unbuffered DIMM](https://www.kingston.com/en/memory/server-premier/ddr4-3200mts-ecc-unbuffered-dimm)
-  * KSM32ED8/32ME - [Micron](https://media.kingston.com/pcn/PCN_KSM32ED8_32ME_P.pdf) (Phase Out for End of Life)
+    * KSM32ED8/32ME - [Micron](https://media.kingston.com/pcn/PCN_KSM32ED8_32ME_P.pdf) (Phase Out for End of Life)
 
 ### MSI
 * > [На МЯСных АМ4 платах ECC функционал не реализован. В отличии от ГИГи, Асуса, АсРока](https://forum.ixbt.com/topic.cgi?id=9:70435)
