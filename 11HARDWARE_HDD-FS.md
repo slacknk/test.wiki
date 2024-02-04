@@ -1,7 +1,53 @@
+## FDE/LUKS_LVM_FS
+```
+# lsblk -o name,maj:min,type,fstype,label /dev/sdb
+NAME                   MAJ:MIN TYPE  FSTYPE      LABEL
+sdb                      8:16  disk  crypto_LUKS 
+└─HDD_luks2            252:0   crypt LVM2_member 
+  ├─HDD_luks2_lvm2-lv1 252:1   lvm   xfs         HDDLLVM1-xfs
+  └─HDD_luks2_lvm2-lv2 252:2   lvm   xfs         HDDLLVM2-xfs
+```
+
+##### LUKS
+```
+# cryptsetup -v --type luks2 luksFormat /dev/sdb
+# cryptsetup -v luksOpen /dev/sdb HDD_luks2
+```
+
+##### LUKS-LVM
+```
+# pvcreate -v --zero y --metadatatype lvm2 --force /dev/mapper/HDD_luks2
+# vgcreate -v --zero y --force HDD_luks2_lvm2 /dev/mapper/HDD_luks2
+# lvcreate -v --zero y  -l  80%FREE  -n lv1  HDD_luks2_lvm2
+# lvcreate -v --zero y  -l 100%FREE  -n lv2  HDD_luks2_lvm2
+```
+
+# LUKS-LVM-FS
+```
+# mkfs.xfs -L HDDLL-L1_xfs -f /dev/mapper/HDD_luks2_lvm2-lv1 
+# mkfs.xfs -L HDDLL-L2_xfs -f /dev/mapper/HDD_luks2_lvm2-lv2
+# pvdisplay -m && vgdisplay && lvdisplay -m && lsblk -o +fstype,label /dev/sdb && blkid /dev/mapper/*
+# hdparm -t /dev/mapper/HDD_luks2*
+```
+
+
 ## GPT
+```
+# lsblk -o +fstype,label /dev/sdb
+NAME                          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS               FSTYPE      LABEL
+sdb                             8:16   0  9,1T  0 disk                                        
+├─sdb1                          8:17   0    4T  0 part                            crypto_LUKS 
+│ └─luks2_HDD_gpt1            253:0    0    4T  0 crypt /mnt/_fstab_HDDG1L-btrfs  btrfs       HDDG1L-btrfs
+└─sdb2                          8:18   0    5T  0 part                            crypto_LUKS 
+  └─luks2_HDD_gpt2            253:1    0    5T  0 crypt                           LVM2_member 
+    ├─luks2_HDD_gpt2_pvvg-lv1 253:2    0    4T  0 lvm   /mnt/_fstab_HDDG2LL1-ext4 ext4        HDDG2LL1-ext4
+    └─luks2_HDD_gpt2_pvvg-lv2 253:3    0 1024G  0 lvm   /mnt/_fstab_HDDG2LL2-xfs  xfs         HDDG2LL2-xfs
+```
 На диске/устройстве `/dev/sdb` создадим таблицу GPT и в ней
 * Раздел_1 в LUKS2 c ФС `btrfs`
-* Раздел_2 в LUKS2 c таблицей разделов LVM и lv1 - ext4, и lv2 - xfs
+* Раздел_2 в LUKS2 c таблицей разделов LVM 
+  * и lv1 - ext4, 
+  * и lv2 - xfs
 ```
 # dd bs=1M status=progress if=/dev/zero of=/dev/sdb
 # lsblk -o +uuid,partuuid,ptuuid /dev/sdb
@@ -10,7 +56,7 @@
 ```
 
 
-### GPT1_luks
+##### GPT1_luks
 ```
 # ( echo n ; echo '1' ; echo '' ; echo  '+4T' ; echo w ) | fdisk -w always -W always /dev/sdb
 # cryptsetup -v --type luks2 luksFormat /dev/sdb1
@@ -29,7 +75,7 @@
 ```
 
 
-### GPT2_luks
+##### GPT2_luks
 ```
 # ( echo n ; echo '2' ; echo '' ; echo  '+5T' ; echo w ) | fdisk -w always -W always /dev/sdb
 # cryptsetup -v --type luks2 luksFormat /dev/sdb2
@@ -57,7 +103,7 @@
 ```
 
 
-## GPT_LUKS-LVM_boot-automount
+##### GPT_LUKS-LVM_boot-automount
 ```
 # echo -n "PASS" > /root/crypttab_key
 # echo "luks2_HDD_gpt1 UUID=$( blkid -s UUID -o value /dev/sdb1 )  /root/crypttab_key  discard,timeout=10" >> /etc/crypttab
@@ -83,18 +129,7 @@
 ```
 
 
-### Final, Test and Close
-```
-# lsblk -o +fstype,label /dev/sdb
-NAME                          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS               FSTYPE      LABEL
-sdb                             8:16   0  9,1T  0 disk                                        
-├─sdb1                          8:17   0    4T  0 part                            crypto_LUKS 
-│ └─luks2_HDD_gpt1            253:0    0    4T  0 crypt /mnt/_fstab_HDDG1L-btrfs  btrfs       HDDG1L-btrfs
-└─sdb2                          8:18   0    5T  0 part                            crypto_LUKS 
-  └─luks2_HDD_gpt2            253:1    0    5T  0 crypt                           LVM2_member 
-    ├─luks2_HDD_gpt2_pvvg-lv1 253:2    0    4T  0 lvm   /mnt/_fstab_HDDG2LL1-ext4 ext4        HDDG2LL1-ext4
-    └─luks2_HDD_gpt2_pvvg-lv2 253:3    0 1024G  0 lvm   /mnt/_fstab_HDDG2LL2-xfs  xfs         HDDG2LL2-xfs
-```
+##### Final, Test and Close
 ```
 # hdparm -t /dev/sdb*
 # hdparm -t /dev/mapper/luks2_HDD_gpt*
@@ -102,7 +137,38 @@ sdb                             8:16   0  9,1T  0 disk
 ```
 
 
-## Notes
+##### Clean
+```
+# wipefs --all --force /dev/PV_HDD_VG/lv*
+# vgchange -an
+# lvremove -v PV_HDD_VG
+# vgremove -v PV_HDD_VG
+# pvremove -v /dev/sdb
+# ( echo v ) | fdisk -w always -W always /dev/sdb && parted -s /dev/sdb print free
+# lsblk -o +fstype,label /dev/sdb
+```
+
+```
+# wipefs --all --force /dev/sdb3
+# ( echo d ; echo '3' ; echo w ) | fdisk -w always -W always /dev/sdb
+```
+```
+# wipefs --all --force /dev/sdb2
+# ( echo d ; echo '2' ; echo w ) | fdisk -w always -W always /dev/sdb
+```
+```
+# wipefs --all --force /dev/sdb1
+# ( echo d ; echo '1' ; echo w ) | fdisk -w always -W always /dev/sdb
+```
+```
+# lsblk -o +fstype,label /dev/sdb
+# wipefs --all --force /dev/sdb
+# sgdisk -v --zap --zap-all /dev/sdb
+```
+
+
+
+# Notes
 [Format Linux LUKS partition](https://www.cyberciti.biz/security/howto-linux-hard-disk-encryption-with-luks-cryptsetup-command/)
 > First, you need to write zeros to /dev/mapper/backup2 encrypted device. This will allocate block data with zeros. This ensures that outside world will see this as random data i.e. it protect against disclosure of usage patterns. Run the following dd command:
 > ``` 
@@ -113,7 +179,7 @@ sdb                             8:16   0  9,1T  0 disk
 > Please note that there are several independent cryptsetup wrappers with their own crypttab format. This manpage covers Debian's implementation for initramfs scripts and SysVinit init scripts. systemd brings its own crypttab implementation. We try to cover the differences between the systemd and our implementation in this manpage, but if in doubt, better check the systemd crypttab(5) manpage, e.g. online at https://www.freedesktop.org/software/systemd/man/crypttab.html.
 
 
-## Links
+# Links
 * _slack15.0/[Installing Slackware on encrypted volumes](https://slackware.uk/slackware/slackware64-15.0/README_CRYPT.TXT)
 * _slack15.0/[Installing Slackware on Logical volumes](https://slackware.uk/slackware/slackware64-15.0/README_LVM.TXT)
 * [Installing Slackware with LVM/LUKS](https://blog.aktsbot.in/slackware-install-lvm-luks.html)
