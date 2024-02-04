@@ -72,16 +72,14 @@ dd: error writing '/dev/sdb': No space left on device
 
 ##### Test
 ```
->>>
 >>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    40932424039
-
+>>>
 # dd bs=4M status=progress if=/dev/zero of=/dev/sdb
 2000162914304 bytes (2.0 TB, 1.8 TiB) copied, 7378 s, 271 MB/s 
 dd: error writing '/dev/sdb': No space left on device
 476933+0 records in
 476932+0 records out
 2000398934016 bytes (2.0 TB, 1.8 TiB) copied, 7379.92 s, 271 MB/s
-
 ...
 # dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks1_sdb
 2000372629504 bytes (2.0 TB, 1.8 TiB) copied, 16923 s, 118 MB/s
@@ -89,7 +87,6 @@ dd: error writing '/dev/mapper/luks1_sdb': No space left on device
 476932+0 records in
 476931+0 records out
 2000396836864 bytes (2.0 TB, 1.8 TiB) copied, 16941.2 s, 118 MB/s
-
 ...
 # dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
 2000326492160 bytes (2.0 TB, 1.8 TiB) copied, 15491 s, 129 MB/s
@@ -97,11 +94,10 @@ dd: error writing '/dev/mapper/luks2_sdb': No space left on device
 476929+0 records in
 476928+0 records out
 2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 15516.9 s, 129 MB/s
->>>
+```
+```
 >>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
-```
-```
-...
+>>>
 # dd bs=1M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb 
 2000355852288 bytes (2.0 TB, 1.8 TiB) copied, 16527 s, 121 MB/s
 dd: error writing '/dev/mapper/luks2_sdb': No space left on device
