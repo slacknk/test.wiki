@@ -67,21 +67,34 @@
 ```
 # echo -e >> /etc/fstab
 # install -m 777 -d /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt1 )
-# echo -e "LABEL="$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt1 )"   /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt1 )   btrfs  noatime,discard  0 0" >> /etc/fstab
+# echo -e "LABEL="$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt1 )"  /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt1 )   btrfs  noatime,discard  0 0" >> /etc/fstab
 ```
 
 ```
+# echo -e >> /etc/fstab
 # install -m 777 -d /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv1 )
-# echo -e "LABEL="$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv1 )"  /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv1 )  ext4   noatime,discard  0 2" >> /etc/fstab
+# echo -e "LABEL="$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv1 )" /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv1 )  ext4   noatime,discard  0 2" >> /etc/fstab
 ```
 
 ```
+# echo -e >> /etc/fstab
 # install -m 777 -d /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 )
-# echo -e "LABEL="$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 )"  /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 )  xfs  noatime,discard  0 2" >> /etc/fstab
+# echo -e "LABEL="$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 )"  /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 )   xfs    noatime,discard  0 2" >> /etc/fstab
 ```
 
 
-### Test and Close
+### Final, Test and Close
+```
+# lsblk -o +fstype,label /dev/sdb
+NAME                          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS               FSTYPE      LABEL
+sdb                             8:16   0  9,1T  0 disk                                        
+├─sdb1                          8:17   0    4T  0 part                            crypto_LUKS 
+│ └─luks2_HDD_gpt1            253:0    0    4T  0 crypt /mnt/_fstab_HDDG1L-btrfs  btrfs       HDDG1L-btrfs
+└─sdb2                          8:18   0    5T  0 part                            crypto_LUKS 
+  └─luks2_HDD_gpt2            253:1    0    5T  0 crypt                           LVM2_member 
+    ├─luks2_HDD_gpt2_pvvg-lv1 253:2    0    4T  0 lvm   /mnt/_fstab_HDDG2LL1-ext4 ext4        HDDG2LL1-ext4
+    └─luks2_HDD_gpt2_pvvg-lv2 253:3    0 1024G  0 lvm   /mnt/_fstab_HDDG2LL2-xfs  xfs         HDDG2LL2-xfs
+```
 ```
 # hdparm -t /dev/sdb*
 # hdparm -t /dev/mapper/luks2_HDD_gpt*
@@ -99,8 +112,15 @@
 [ON DIFFERENT CRYPTTAB FORMATS](https://manpages.debian.org/bookworm/cryptsetup/crypttab.5.en.html)
 > Please note that there are several independent cryptsetup wrappers with their own crypttab format. This manpage covers Debian's implementation for initramfs scripts and SysVinit init scripts. systemd brings its own crypttab implementation. We try to cover the differences between the systemd and our implementation in this manpage, but if in doubt, better check the systemd crypttab(5) manpage, e.g. online at https://www.freedesktop.org/software/systemd/man/crypttab.html.
 
+
 ## Links
 * _slack15.0/[Installing Slackware on encrypted volumes](https://slackware.uk/slackware/slackware64-15.0/README_CRYPT.TXT)
 * _slack15.0/[Installing Slackware on Logical volumes](https://slackware.uk/slackware/slackware64-15.0/README_LVM.TXT)
+* [Installing Slackware with LVM/LUKS](https://blog.aktsbot.in/slackware-install-lvm-luks.html)
 * [How To Linux Hard Disk Encryption With LUKS [ cryptsetup encrypt command ]](https://www.cyberciti.biz/security/howto-linux-hard-disk-encryption-with-luks-cryptsetup-command/)
 * [How to enable LUKS disk encryption with keyfile on Linux](https://www.cyberciti.biz/hardware/cryptsetup-add-enable-luks-disk-encryption-keyfile-linux/)
+* [Btrfs: Working with multiple devices](https://lwn.net/Articles/577961/)
+
+### LVM
+* [Повесть о Linux и LVM](https://www.opennet.ru/docs/RUS/linux_lvm/)
+* [Руководство администратора LVM - Red Hat Enterprise Linux](https://access.redhat.com/documentation/ru-ru/red_hat_enterprise_linux/6/html-single/logical_volume_manager_administration/index)

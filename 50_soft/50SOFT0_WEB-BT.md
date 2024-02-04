@@ -64,6 +64,8 @@ transmission-2.92
 10. нет
 11. да
 
+* [Easier recovery from temporarily missing data files ("No data found!")](https://github.com/transmission/transmission/issues/83)
+
 
 ## Deluge(-gtk):
 deluge-1.3.12
@@ -85,3 +87,5 @@ deluge-1.3.12
 [![](https://i.postimg.cc/PLxdyPZ9/screen-160809-113243.png)](https://s20.postimg.cc/4nxnoamwt/screen_160809_113243.png)
 
 - он может копировать торрент-файлы, да еще и удалять их
+
+
