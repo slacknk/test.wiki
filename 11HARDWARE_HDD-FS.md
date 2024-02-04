@@ -72,6 +72,10 @@ dd: error writing '/dev/sdb': No space left on device
 
 ##### Test
 ```
+# uname -rm
+5.15.145 x86_64
+```
+```
 >>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    40932424039
 >>>
 # dd bs=4M status=progress if=/dev/zero of=/dev/sdb
@@ -94,6 +98,8 @@ dd: error writing '/dev/mapper/luks2_sdb': No space left on device
 476929+0 records in
 476928+0 records out
 2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 15516.9 s, 129 MB/s
+>>>
+>>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
 ```
 ```
 >>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
