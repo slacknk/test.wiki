@@ -7,7 +7,6 @@ sdb                      8:16  disk  crypto_LUKS
   ├─HDD_luks2_lvm2-lv1 252:1   lvm   xfs         HDDLLVM1-xfs
   └─HDD_luks2_lvm2-lv2 252:2   lvm   xfs         HDDLLVM2-xfs
 ```
-
 ##### LUKS
 ```
 # cryptsetup -v --type luks2 luksFormat /dev/sdb
