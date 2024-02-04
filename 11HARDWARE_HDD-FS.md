@@ -7,6 +7,7 @@ sdb                      8:16  disk  crypto_LUKS
   ├─HDD_luks2_lvm2-lv1 252:1   lvm   xfs         HDDLLVM1-xfs
   └─HDD_luks2_lvm2-lv2 252:2   lvm   xfs         HDDLLVM2-xfs
 ```
+
 ##### LUKS
 ```
 # cryptsetup -v --type luks2 luksFormat /dev/sdb
@@ -21,11 +22,11 @@ sdb                      8:16  disk  crypto_LUKS
 # lvcreate -v --zero y  -l 100%FREE  -n lv2  HDD_luks2_lvm2
 ```
 
-# LUKS-LVM-FS
+##### LUKS-LVM-FS
 ```
 # mkfs.xfs -L HDDLL-L1_xfs -f /dev/mapper/HDD_luks2_lvm2-lv1 
 # mkfs.xfs -L HDDLL-L2_xfs -f /dev/mapper/HDD_luks2_lvm2-lv2
-# pvdisplay -m && vgdisplay && lvdisplay -m && lsblk -o +fstype,label /dev/sdb && blkid /dev/mapper/*
+# pvdisplay -m && vgdisplay && lvdisplay -m && blkid /dev/mapper/*
 # hdparm -t /dev/mapper/HDD_luks2*
 ```
 
