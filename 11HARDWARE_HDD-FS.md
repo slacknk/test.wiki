@@ -1,3 +1,118 @@
+## FDE/LUKS_FS
+```
+# smartctl -x /dev/sdb
+Device Model:     Samsung SSD 860 EVO 2TB
+User Capacity:    2,000,398,934,016 bytes [2.00 TB]
+SATA Version is:  SATA 3.1, 6.0 Gb/s (current: 3.0 Gb/s)
+...
+# lsblk -o name,maj:min,type,fstype,label /dev/sdb
+NAME               MAJ:MIN TYPE  FSTYPE      LABEL
+sdb                  8:16  disk  crypto_LUKS 
+└─luks2_860EVO-2TB 252:0   crypt xfs
+```
+
+```
+# cryptsetup -v --type luks2 luksFormat /dev/sdb
+# cryptsetup -v --type luks2 luksChangeKey /dev/sdb
+# cryptsetup -v --type luks2 --allow-discards luksOpen /dev/sdb luks2_sdb
+# cryptsetup -v status luks2_sdb
+/dev/mapper/luks2_sdb is active.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 bits
+  key location: keyring
+  device:  /dev/sdb
+  sector size:  512
+  offset:  32768 sectors
+  size:    3906996400 sectors
+  mode:    read/write
+  flags:   discards 
+Command successful.
+```
+
+```
+# dd bs=1M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb 
+2000355852288 bytes (2.0 TB, 1.8 TiB) copied, 16527 s, 121 MB/s
+dd: error writing '/dev/mapper/luks2_sdb': No space left on device
+1907714+0 records in
+1907713+0 records out
+2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 16541.6 s, 121 MB/s
+```
+```
+# mkfs.xfs /dev/mapper/luks2_sdb 
+meta-data=/dev/mapper/luks2_sdb  isize=512    agcount=4, agsize=122093638 blks
+         =                       sectsz=512   attr=2, projid32bit=1
+         =                       crc=1        finobt=1, sparse=1, rmapbt=0
+         =                       reflink=1    bigtime=0 inobtcount=0
+data     =                       bsize=4096   blocks=488374550, imaxpct=5
+         =                       sunit=0      swidth=0 blks
+naming   =version 2              bsize=4096   ascii-ci=0, ftype=1
+log      =internal log           bsize=4096   blocks=238464, version=2
+         =                       sectsz=512   sunit=0 blks, lazy-count=1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+Discarding blocks...Done.
+```
+
+##### Clean
+```
+# dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
+# cryptsetup -v luksClose luks2_sdb
+# cryptsetup -v luksErase /dev/sdb
+```
+```
+# wipefs --all --force /dev/sdb
+# sgdisk -v --zap --zap-all /dev/sdb
+# dd bs=4M status=progress if=/dev/zero of=/dev/sdb
+2000162914304 bytes (2.0 TB, 1.8 TiB) copied, 7378 s, 271 MB/s 
+dd: error writing '/dev/sdb': No space left on device
+476933+0 records in
+476932+0 records out
+2000398934016 bytes (2.0 TB, 1.8 TiB) copied, 7379.92 s, 271 MB/s
+```
+
+##### Test
+```
+>>>
+>>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    40932424039
+
+# dd bs=4M status=progress if=/dev/zero of=/dev/sdb
+2000162914304 bytes (2.0 TB, 1.8 TiB) copied, 7378 s, 271 MB/s 
+dd: error writing '/dev/sdb': No space left on device
+476933+0 records in
+476932+0 records out
+2000398934016 bytes (2.0 TB, 1.8 TiB) copied, 7379.92 s, 271 MB/s
+
+...
+# dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks1_sdb
+2000372629504 bytes (2.0 TB, 1.8 TiB) copied, 16923 s, 118 MB/s
+dd: error writing '/dev/mapper/luks1_sdb': No space left on device
+476932+0 records in
+476931+0 records out
+2000396836864 bytes (2.0 TB, 1.8 TiB) copied, 16941.2 s, 118 MB/s
+
+...
+# dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
+2000326492160 bytes (2.0 TB, 1.8 TiB) copied, 15491 s, 129 MB/s
+dd: error writing '/dev/mapper/luks2_sdb': No space left on device
+476929+0 records in
+476928+0 records out
+2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 15516.9 s, 129 MB/s
+>>>
+>>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
+```
+```
+...
+# dd bs=1M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb 
+2000355852288 bytes (2.0 TB, 1.8 TiB) copied, 16527 s, 121 MB/s
+dd: error writing '/dev/mapper/luks2_sdb': No space left on device
+1907714+0 records in
+1907713+0 records out
+2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 16541.6 s, 121 MB/s
+>>>
+>>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    58360790809
+```
+
+
 ## FDE/LUKS_LVM_FS
 ```
 # lsblk -o name,maj:min,type,fstype,label /dev/sdb
@@ -55,7 +170,6 @@ sdb                             8:16   0  9,1T  0 disk
 # ( echo g ; echo w ) | fdisk -w always -W always /dev/sdb
 ```
 
-
 ##### GPT1_luks
 ```
 # ( echo n ; echo '1' ; echo '' ; echo  '+4T' ; echo w ) | fdisk -w always -W always /dev/sdb
@@ -73,7 +187,6 @@ sdb                             8:16   0  9,1T  0 disk
 # cryptsetup -v status luks2_HDD_gpt1
 # cryptsetup -v luksDump /dev/sdb1
 ```
-
 
 ##### GPT2_luks
 ```
@@ -101,7 +214,6 @@ sdb                             8:16   0  9,1T  0 disk
 # parted -s /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 print free
 # lsblk -o +fstype,label /dev/sdb && dmsetup info -C && ls -l /dev/luks2_HDD_gpt2_pvvg/
 ```
-
 
 ##### GPT_LUKS-LVM_boot-automount
 ```
@@ -165,7 +277,6 @@ sdb                             8:16   0  9,1T  0 disk
 # wipefs --all --force /dev/sdb
 # sgdisk -v --zap --zap-all /dev/sdb
 ```
-
 
 
 # Notes
