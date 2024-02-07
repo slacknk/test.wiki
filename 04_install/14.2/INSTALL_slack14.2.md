@@ -1,7 +1,7 @@
 ## slackware-14.2-install
 
 
-![](https://raw.githubusercontent.com/slacknk/test/04_install/14.2//screen-160711-053357.png)
+![](https://raw.githubusercontent.com/slacknk/master/test/04_install/14.2//screen-160711-053357.png)
 
 ![](https://raw.githubusercontent.com/slacknk/slackware/master/slackware-ru/install/14.2/screen-160711-053417.png)
 
