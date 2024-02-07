@@ -19,13 +19,14 @@ qBittorrent - BitTorrent-клиент, написанный на С++ , испо
 ## Установка
 
 ### Slackware- 14.1, -14.2
-* Cобранный пакет из репозитория AlienBOB (32 и 64 имеются), н-р: 
-  * http://bear.alienbase.nl/mirrors/people/alien/sbrepos/14.2/x86_64/qbittorrent/
+* Cобранный пакет из репозитория [AlienBOB](http://bear.alienbase.nl/mirrors/people/alien/sbrepos/14.2/x86_64/qbittorrent/) (32 и 64 имеются), н-р: 
   * `# slackpkg install libtorrent-rasterbar qbittorrent`
-* Сборка из исходников (_SBo) 
-  * https://slackbuilds.org/result/?search=qbittorrent&sv=
-  * `# sbopkg -Bki "libtorrent-rasterbar qbittorrent"`
-* qbittorrent-**qt5**_slack14.2: [14.2_SBo](https://slackbuilds.org/repository/14.2/network/qbittorrent-qt5/)
+
+* Сборка из исходников ([_SBo](https://slackbuilds.org/result/?search=qbittorrent&sv=)) 
+  * 14.2_SBo-**qt4**: `# sbopkg -Bki "libtorrent-rasterbar qbittorrent"`
+  * 14.2_SBo-**qt5**: https://slackbuilds.org/repository/14.2/network/qbittorrent-qt5/
+  * 15.0_SBo-**qt5**: `# sbopkg -Bki "libtorrent2 qbittorrent"`
+
 
 ### Ubuntu-12.04 / Mint-16
 * В репозиториях данного дистрибутива пакет имеется
@@ -48,7 +49,7 @@ $ sudo apt-get install qbittorrent
 
 так вот, для тех кто ставит qb пакет непонятно откуда взятый и собранный с **libtorrent-rasterbar** отличным от того, который у Вас в системе - последствия могу совершенно быть непредсказуемыми.
 
-Все это к чему, если же вот просто обновим libtorrent-rasterbar (1.0.10), а qbittorrent (3.3.10) решим что потом обновим, когда выйдет новая версия, все перезапустим само-собой и продолжим пользоваться клиентом и на данном примере как выяснилось: 
+Все это к чему, если же вот просто обновим `libtorrent-rasterbar` (1.0.10), а `qbittorrent` (3.3.10) решим что потом обновим, когда выйдет новая версия, все перезапустим само-собой и продолжим пользоваться клиентом и на данном примере как выяснилось: 
 * torrent'ы, которые добавились и даже какие-то закачались, потом после перезапуска обнаружилось, что их нет в клиенте и даже в папке настроек qb данные торренты были, но они были какими-то чуть ли не "битыми", и именно те, которые добавляли после обновления библиотеки. 
 * Пересобрав qb с новым libtorrent-rasterbar, торренты конечно пришлось передобавить, но только после этого все теперь на месте и сохраняется после перезапуска.
 
