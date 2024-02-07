@@ -2,8 +2,8 @@
 ![](https://a.fsdn.com/allura/p/qbittorrent/icon?1443565298) qBittorrent:
 Free and reliable P2P Bittorrent client
 
-qBittorrent - BitTorrent-клиент, написанный на С++ , использующий фреймворк Qt и библиотеку libtorrent-rasterbar. В данном клиенте так же присутствует и веб-интерфейс для демона qb (_-nox_ или _-nogui_ зовется), еще из функционала есть ограничитель по скорости, который включается кликом по кнопке, либо по расписанию, есть rss-читалка/клиент и многое другое. Лицензия: GNU General Public License version 2.0 (_GPLv2_)
-
+qBittorrent - BitTorrent-клиент, написанный на С++ , использующий фреймворк Qt и библиотеку libtorrent-rasterbar. В данном клиенте так же присутствует и веб-интерфейс для демона qb (_-nox_, или _-nogui_ зовется), еще из функционала есть ограничитель по скорости, который включается кликом по кнопке, либо по расписанию, есть rss-читалка/клиент и многое другое. 
+* Лицензия: GNU General Public License version 2.0 (_GPLv2_)
 * Ссылки: [Web Site](http://www.qbittorrent.org/) | [GitHub](https://github.com/qbittorrent/qBittorrent) | [SourceForge](https://sourceforge.net/projects/qbittorrent/) | [FAQ](https://github.com/qbittorrent/qBittorrent/wiki)
 
 [![](https://s20.postimg.cc/kx20cvf21/screen_170121_204049.png)](https://postimg.cc/image/kx20cvf21/)
@@ -18,17 +18,16 @@ qBittorrent - BitTorrent-клиент, написанный на С++ , испо
 
 ## Установка
 
-### Slackware- 14.1, -14.2
+### Slackware
 * Cобранный пакет из репозитория [AlienBOB](http://bear.alienbase.nl/mirrors/people/alien/sbrepos/14.2/x86_64/qbittorrent/) (32 и 64 имеются), н-р: 
   * `# slackpkg install libtorrent-rasterbar qbittorrent`
 
 * Сборка из исходников ([_SBo](https://slackbuilds.org/result/?search=qbittorrent&sv=)) 
-  * 14.2_SBo-**qt4**: `# sbopkg -Bki "libtorrent-rasterbar qbittorrent"`
   * 14.2_SBo-**qt5**: https://slackbuilds.org/repository/14.2/network/qbittorrent-qt5/
+  * 14.2_SBo-**qt4**: `# sbopkg -Bki "libtorrent-rasterbar qbittorrent"`
   * 15.0_SBo-**qt5**: `# sbopkg -Bki "libtorrent2 qbittorrent"`
 
-
-### Ubuntu-12.04 / Mint-16
+### Ubuntu
 * В репозиториях данного дистрибутива пакет имеется
   * `$ sudo apt install qbittorrent`
 * но если хочется последнюю версию или разрабатываемую 
