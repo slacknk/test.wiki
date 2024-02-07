@@ -4,16 +4,12 @@
 Device Model:     Samsung SSD 860 EVO 2TB
 User Capacity:    2,000,398,934,016 bytes [2.00 TB]
 SATA Version is:  SATA 3.1, 6.0 Gb/s (current: 3.0 Gb/s)
-...
-# lsblk -o name,maj:min,type,fstype,label /dev/sdb
-NAME               MAJ:MIN TYPE  FSTYPE      LABEL
-sdb                  8:16  disk  crypto_LUKS 
-└─luks2_860EVO-2TB 252:0   crypt xfs
 ```
 
 ```
 # cryptsetup -v --type luks2 luksFormat /dev/sdb
 # cryptsetup -v --type luks2 luksChangeKey /dev/sdb
+# cryptsetup -v --type luks2 luksDump /dev/sdb
 # cryptsetup -v --type luks2 --allow-discards luksOpen /dev/sdb luks2_sdb
 # cryptsetup -v status luks2_sdb
 /dev/mapper/luks2_sdb is active.
@@ -52,16 +48,22 @@ log      =internal log           bsize=4096   blocks=238464, version=2
 realtime =none                   extsz=4096   blocks=0, rtextents=0
 Discarding blocks...Done.
 ```
+```
+# lsblk -o name,maj:min,type,fstype,label /dev/sdb
+NAME               MAJ:MIN TYPE  FSTYPE      LABEL
+sdb                  8:16  disk  crypto_LUKS 
+└─luks2_860EVO-2TB 252:0   crypt xfs
+```
 
 ##### Clean
 ```
 # dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
 # cryptsetup -v luksClose luks2_sdb
 # cryptsetup -v luksErase /dev/sdb
-```
-```
 # wipefs --all --force /dev/sdb
 # sgdisk -v --zap --zap-all /dev/sdb
+```
+```
 # dd bs=4M status=progress if=/dev/zero of=/dev/sdb
 2000162914304 bytes (2.0 TB, 1.8 TiB) copied, 7378 s, 271 MB/s 
 dd: error writing '/dev/sdb': No space left on device
@@ -149,17 +151,6 @@ sdb                      8:16  disk  crypto_LUKS
 
 
 ## GPT
-```
-# lsblk -o +fstype,label /dev/sdb
-NAME                          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS               FSTYPE      LABEL
-sdb                             8:16   0  9,1T  0 disk                                        
-├─sdb1                          8:17   0    4T  0 part                            crypto_LUKS 
-│ └─luks2_HDD_gpt1            253:0    0    4T  0 crypt /mnt/_fstab_HDDG1L-btrfs  btrfs       HDDG1L-btrfs
-└─sdb2                          8:18   0    5T  0 part                            crypto_LUKS 
-  └─luks2_HDD_gpt2            253:1    0    5T  0 crypt                           LVM2_member 
-    ├─luks2_HDD_gpt2_pvvg-lv1 253:2    0    4T  0 lvm   /mnt/_fstab_HDDG2LL1-ext4 ext4        HDDG2LL1-ext4
-    └─luks2_HDD_gpt2_pvvg-lv2 253:3    0 1024G  0 lvm   /mnt/_fstab_HDDG2LL2-xfs  xfs         HDDG2LL2-xfs
-```
 На диске/устройстве `/dev/sdb` создадим таблицу GPT и в ней
 * Раздел_1 в LUKS2 c ФС `btrfs`
 * Раздел_2 в LUKS2 c таблицей разделов LVM 
@@ -214,8 +205,18 @@ sdb                             8:16   0  9,1T  0 disk
 # mkfs.xfs       -L HDDG2LL2-xfs  -f /dev/mapper/luks2_HDD_gpt2_pvvg-lv2
 # parted -s /dev/mapper/luks2_HDD_gpt2_pvvg-lv1 print free
 # parted -s /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 print free
-# lsblk -o +fstype,label /dev/sdb && dmsetup info -C && ls -l /dev/luks2_HDD_gpt2_pvvg/
+# dmsetup info -C && ls -l /dev/luks2_HDD_gpt2_pvvg/
+# lsblk -o +fstype,label /dev/sdb
+NAME                          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS               FSTYPE      LABEL
+sdb                             8:16   0  9,1T  0 disk                                        
+├─sdb1                          8:17   0    4T  0 part                            crypto_LUKS 
+│ └─luks2_HDD_gpt1            253:0    0    4T  0 crypt /mnt/_fstab_HDDG1L-btrfs  btrfs       HDDG1L-btrfs
+└─sdb2                          8:18   0    5T  0 part                            crypto_LUKS 
+  └─luks2_HDD_gpt2            253:1    0    5T  0 crypt                           LVM2_member 
+    ├─luks2_HDD_gpt2_pvvg-lv1 253:2    0    4T  0 lvm   /mnt/_fstab_HDDG2LL1-ext4 ext4        HDDG2LL1-ext4
+    └─luks2_HDD_gpt2_pvvg-lv2 253:3    0 1024G  0 lvm   /mnt/_fstab_HDDG2LL2-xfs  xfs         HDDG2LL2-xfs
 ```
+
 
 ##### GPT_LUKS-LVM_boot-automount
 ```
@@ -242,14 +243,12 @@ sdb                             8:16   0  9,1T  0 disk
 # echo -e "LABEL="$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 )"  /mnt/_fstab_$( blkid -s LABEL -o value /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 )   xfs    noatime,discard  0 2" >> /etc/fstab
 ```
 
-
 ##### Final, Test and Close
 ```
 # hdparm -t /dev/sdb*
 # hdparm -t /dev/mapper/luks2_HDD_gpt*
 # dmsetup remove_all && dmsetup info -C
 ```
-
 
 ##### Clean
 ```
@@ -261,7 +260,6 @@ sdb                             8:16   0  9,1T  0 disk
 # ( echo v ) | fdisk -w always -W always /dev/sdb && parted -s /dev/sdb print free
 # lsblk -o +fstype,label /dev/sdb
 ```
-
 ```
 # wipefs --all --force /dev/sdb3
 # ( echo d ; echo '3' ; echo w ) | fdisk -w always -W always /dev/sdb

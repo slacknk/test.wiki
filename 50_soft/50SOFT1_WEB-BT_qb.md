@@ -18,6 +18,15 @@ qBittorrent - BitTorrent-клиент, написанный на С++ , испо
 
 ## Установка
 
+### Slackware- 14.1, -14.2
+* Cобранный пакет из репозитория AlienBOB (32 и 64 имеются), н-р: 
+  * http://bear.alienbase.nl/mirrors/people/alien/sbrepos/14.2/x86_64/qbittorrent/
+  * `# slackpkg install libtorrent-rasterbar qbittorrent`
+* Сборка из исходников (_SBo) 
+  * https://slackbuilds.org/result/?search=qbittorrent&sv=
+  * `# sbopkg -Bki "libtorrent-rasterbar qbittorrent"`
+* qbittorrent-**qt5**_slack14.2: [14.2_SBo](https://slackbuilds.org/repository/14.2/network/qbittorrent-qt5/)
+
 ### Ubuntu-12.04 / Mint-16
 * В репозиториях данного дистрибутива пакет имеется
   * `$ sudo apt install qbittorrent`
@@ -28,15 +37,6 @@ $ sudo add-apt-repository ppa:qbittorrent-team/qbittorrent-stable
 $ sudo apt-get update
 $ sudo apt-get install qbittorrent
 ```
-
-### Slackware- 14.1, -14.2
-* Cобранный пакет из репозитория AlienBOB (32 и 64 имеются), н-р: 
-  * http://bear.alienbase.nl/mirrors/people/alien/sbrepos/14.2/x86_64/qbittorrent/
-  * `# slackpkg install libtorrent-rasterbar qbittorrent`
-* Сборка из исходников (_SBo) 
-  * https://slackbuilds.org/result/?search=qbittorrent&sv=
-  * `# sbopkg -Bki "libtorrent-rasterbar qbittorrent"`
-* qbittorrent-**qt5**_slack14.2: [14.2_SBo](https://slackbuilds.org/repository/14.2/network/qbittorrent-qt5/)
 
 ### Другие дистрибутивы и ОС
 * [Downloads / Other Binary Packages](https://www.qbittorrent.org/download.php)
@@ -89,3 +89,9 @@ PidFile /var/run/tor/tor.pid
 * Сохранение торрентов и оригинальных имен или хотя бы читаемых для пользователя/человека
   * в настройках - загрузки - Копировать торрент-файлы в: указываем куда сохранять копии торрент-файлов и имена будут читаемы
   * здесь обращаю Ваше внимание, если торрент-файлы сохраняются, как мы указали выше, то при удалении торрентов из клиента они не удаляются, там где указали сохранять (qb_3.3.11)
+
+
+## Default port 8999 issue
+* [Default port 8999 issue](https://github.com/qbittorrent/qBittorrent/issues/10341) - CLOSED
+> Stop using default port 8999. Instead set a random port on installation. If there are more than 1 user on same IP using same port it will cause port conflicts. If someone using lets say two desktop and they haven't changed the port on qbittorrent then there'll also be port conflicts. So please change this default port and set something random like other clients out there.
+>> Yes, and the randomized port should be in the 49160-65534 range to avoid conflicts, which every guide to optimizing Bittorrent recommends.
