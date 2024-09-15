@@ -70,7 +70,7 @@ Slackware - САМЫЙ старейший дистрибутив GNU/Linux. Он
 
 ## COPYRIGHT
 ```
-Copyright © 2016-19 NK
+Copyright © Since 2016 NK
 
 All rights reserved. You are free to modify or redistribute this in any way you wish.
 Use at your own risk, YMMV (Your mileage may vary), and all that.

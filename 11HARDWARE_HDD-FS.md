@@ -1,9 +1,9 @@
 ## FDE/LUKS_FS
 ```
-# smartctl -x /dev/sdb
-Device Model:     Samsung SSD 860 EVO 2TB
-User Capacity:    2,000,398,934,016 bytes [2.00 TB]
-SATA Version is:  SATA 3.1, 6.0 Gb/s (current: 3.0 Gb/s)
+# lsblk -o name,maj:min,type,fstype,label /dev/sdb
+NAME               MAJ:MIN TYPE  FSTYPE      LABEL
+sdb                  8:16  disk  crypto_LUKS 
+└─luks2_860EVO-2TB 252:0   crypt xfs
 ```
 
 ```
@@ -48,12 +48,6 @@ log      =internal log           bsize=4096   blocks=238464, version=2
 realtime =none                   extsz=4096   blocks=0, rtextents=0
 Discarding blocks...Done.
 ```
-```
-# lsblk -o name,maj:min,type,fstype,label /dev/sdb
-NAME               MAJ:MIN TYPE  FSTYPE      LABEL
-sdb                  8:16  disk  crypto_LUKS 
-└─luks2_860EVO-2TB 252:0   crypt xfs
-```
 
 ##### Clean
 ```
@@ -71,6 +65,12 @@ dd: error writing '/dev/sdb': No space left on device
 476932+0 records out
 2000398934016 bytes (2.0 TB, 1.8 TiB) copied, 7379.92 s, 271 MB/s
 ```
+```
+# smartctl -x /dev/sdb
+Device Model:     Samsung SSD 860 EVO 2TB
+User Capacity:    2,000,398,934,016 bytes [2.00 TB]
+SATA Version is:  SATA 3.1, 6.0 Gb/s (current: 3.0 Gb/s)
+```
 
 ##### Test
 ```
@@ -80,6 +80,7 @@ dd: error writing '/dev/sdb': No space left on device
 ```
 >>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    40932424039
 >>>
+
 # dd bs=4M status=progress if=/dev/zero of=/dev/sdb
 2000162914304 bytes (2.0 TB, 1.8 TiB) copied, 7378 s, 271 MB/s 
 dd: error writing '/dev/sdb': No space left on device
@@ -87,6 +88,7 @@ dd: error writing '/dev/sdb': No space left on device
 476932+0 records out
 2000398934016 bytes (2.0 TB, 1.8 TiB) copied, 7379.92 s, 271 MB/s
 ...
+
 # dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks1_sdb
 2000372629504 bytes (2.0 TB, 1.8 TiB) copied, 16923 s, 118 MB/s
 dd: error writing '/dev/mapper/luks1_sdb': No space left on device
@@ -94,15 +96,19 @@ dd: error writing '/dev/mapper/luks1_sdb': No space left on device
 476931+0 records out
 2000396836864 bytes (2.0 TB, 1.8 TiB) copied, 16941.2 s, 118 MB/s
 ...
+
 # dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
 2000326492160 bytes (2.0 TB, 1.8 TiB) copied, 15491 s, 129 MB/s
 dd: error writing '/dev/mapper/luks2_sdb': No space left on device
 476929+0 records in
 476928+0 records out
 2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 15516.9 s, 129 MB/s
+
 >>>
 >>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
 ```
+
+
 ```
 >>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
 >>>
@@ -157,6 +163,18 @@ sdb                      8:16  disk  crypto_LUKS
   * и lv1 - ext4, 
   * и lv2 - xfs
 ```
+# lsblk -o +fstype,label /dev/sdb
+NAME                          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS               FSTYPE      LABEL
+sdb                             8:16   0  9,1T  0 disk                                        
+├─sdb1                          8:17   0    4T  0 part                            crypto_LUKS 
+│ └─luks2_HDD_gpt1            253:0    0    4T  0 crypt /mnt/_fstab_HDDG1L-btrfs  btrfs       HDDG1L-btrfs
+└─sdb2                          8:18   0    5T  0 part                            crypto_LUKS 
+  └─luks2_HDD_gpt2            253:1    0    5T  0 crypt                           LVM2_member 
+    ├─luks2_HDD_gpt2_pvvg-lv1 253:2    0    4T  0 lvm   /mnt/_fstab_HDDG2LL1-ext4 ext4        HDDG2LL1-ext4
+    └─luks2_HDD_gpt2_pvvg-lv2 253:3    0 1024G  0 lvm   /mnt/_fstab_HDDG2LL2-xfs  xfs         HDDG2LL2-xfs
+```
+
+```
 # dd bs=1M status=progress if=/dev/zero of=/dev/sdb
 # lsblk -o +uuid,partuuid,ptuuid /dev/sdb
 # wipefs --all --force /dev/sdb
@@ -206,15 +224,6 @@ sdb                      8:16  disk  crypto_LUKS
 # parted -s /dev/mapper/luks2_HDD_gpt2_pvvg-lv1 print free
 # parted -s /dev/mapper/luks2_HDD_gpt2_pvvg-lv2 print free
 # dmsetup info -C && ls -l /dev/luks2_HDD_gpt2_pvvg/
-# lsblk -o +fstype,label /dev/sdb
-NAME                          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS               FSTYPE      LABEL
-sdb                             8:16   0  9,1T  0 disk                                        
-├─sdb1                          8:17   0    4T  0 part                            crypto_LUKS 
-│ └─luks2_HDD_gpt1            253:0    0    4T  0 crypt /mnt/_fstab_HDDG1L-btrfs  btrfs       HDDG1L-btrfs
-└─sdb2                          8:18   0    5T  0 part                            crypto_LUKS 
-  └─luks2_HDD_gpt2            253:1    0    5T  0 crypt                           LVM2_member 
-    ├─luks2_HDD_gpt2_pvvg-lv1 253:2    0    4T  0 lvm   /mnt/_fstab_HDDG2LL1-ext4 ext4        HDDG2LL1-ext4
-    └─luks2_HDD_gpt2_pvvg-lv2 253:3    0 1024G  0 lvm   /mnt/_fstab_HDDG2LL2-xfs  xfs         HDDG2LL2-xfs
 ```
 
 
@@ -294,9 +303,12 @@ sdb                             8:16   0  9,1T  0 disk
 * _slack15.0/[Installing Slackware on encrypted volumes](https://slackware.uk/slackware/slackware64-15.0/README_CRYPT.TXT)
 * _slack15.0/[Installing Slackware on Logical volumes](https://slackware.uk/slackware/slackware64-15.0/README_LVM.TXT)
 * [Installing Slackware with LVM/LUKS](https://blog.aktsbot.in/slackware-install-lvm-luks.html)
+* [Btrfs: Working with multiple devices](https://lwn.net/Articles/577961/)
+
+### LUKS
+* [Setup Encrypted Disk on Raspberry Pi](https://www.paulligocki.com/setup-encrypted-disk-on-raspberry-pi/)
 * [How To Linux Hard Disk Encryption With LUKS [ cryptsetup encrypt command ]](https://www.cyberciti.biz/security/howto-linux-hard-disk-encryption-with-luks-cryptsetup-command/)
 * [How to enable LUKS disk encryption with keyfile on Linux](https://www.cyberciti.biz/hardware/cryptsetup-add-enable-luks-disk-encryption-keyfile-linux/)
-* [Btrfs: Working with multiple devices](https://lwn.net/Articles/577961/)
 
 ### LVM
 * [Повесть о Linux и LVM](https://www.opennet.ru/docs/RUS/linux_lvm/)

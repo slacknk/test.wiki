@@ -40,11 +40,15 @@ https://community.amd.com/t5/processors/ryzen-5000-series-ecc-support/td-p/42878
 ## ECC - Error correction code
 * [MemTest86 - ECC Technical Details](https://www.memtest86.com/ecc.htm)
 * [ECC Memory & AMD’s Ryzen – A Deep Dive - Hardware Canucks](https://hardwarecanucks.com/cpu-motherboard/ecc-memory-amds-ryzen-deep-dive/)
+* [Linux Kernel Patch to Support ECC Memory on AMD Ryzen 5000 APUs](https://blog.zorinaq.com/ecc-on-amd-cezanne/)
+* [The mystery of ECC support on non x OEM 5000 series Ryzen CPUs](https://forum.level1techs.com/t/the-mystery-of-ecc-support-on-non-x-oem-5000-series-ryzen-cpus/197736)
 * [Неофициальная поддержка ECC (память с коррекцией ошибок) процессорами AMD](https://forum.ixbt.com/topic.cgi?id=8:26121)
 
 ### Why
 * [Linus Torvalds On The Importance Of ECC RAM, Calls Out Intel's "Bad Policies" Over ECC](https://www.phoronix.com/news/Linus-Torvalds-ECC)
 * [ECC matters](https://news.ycombinator.com/item?id=25622322) [(realworldtech.com)](https://www.realworldtech.com/forum/?threadid=198497&curpostid=198647)
+* [Non-ECC Memory Corrupted My Hard Drive Image - This Is Why ECC Memory Is So Important](https://www.youtube.com/watch?v=0itrM7t4l34) [RobertElderSoftware]
+
 
 ### Examples
 * Samsung [ECC UDIMM / ECC SODIMM](https://semiconductor.samsung.com/dram/module/ecc-udimm-ecc-sodimm/)
