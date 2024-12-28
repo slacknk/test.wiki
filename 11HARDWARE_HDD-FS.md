@@ -1,5 +1,10 @@
 ## FDE/LUKS_FS
 ```
+# smartctl -x /dev/sdb
+Device Model:     Samsung SSD 860 EVO 2TB
+User Capacity:    2,000,398,934,016 bytes [2.00 TB]
+SATA Version is:  SATA 3.1, 6.0 Gb/s (current: 3.0 Gb/s)
+
 # lsblk -o name,maj:min,type,fstype,label /dev/sdb
 NAME               MAJ:MIN TYPE  FSTYPE      LABEL
 sdb                  8:16  disk  crypto_LUKS 
@@ -7,6 +12,7 @@ sdb                  8:16  disk  crypto_LUKS
 ```
 
 ```
+# dd bs=4M status=progress if=/dev/zero of=/dev/sdb
 # cryptsetup -v --type luks2 luksFormat /dev/sdb
 # cryptsetup -v --type luks2 luksChangeKey /dev/sdb
 # cryptsetup -v --type luks2 luksDump /dev/sdb
@@ -33,8 +39,7 @@ dd: error writing '/dev/mapper/luks2_sdb': No space left on device
 1907714+0 records in
 1907713+0 records out
 2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 16541.6 s, 121 MB/s
-```
-```
+
 # mkfs.xfs /dev/mapper/luks2_sdb 
 meta-data=/dev/mapper/luks2_sdb  isize=512    agcount=4, agsize=122093638 blks
          =                       sectsz=512   attr=2, projid32bit=1
@@ -47,6 +52,18 @@ log      =internal log           bsize=4096   blocks=238464, version=2
          =                       sectsz=512   sunit=0 blks, lazy-count=1
 realtime =none                   extsz=4096   blocks=0, rtextents=0
 Discarding blocks...Done.
+
+# lsblk -o NAME,SIZE,TYPE,FSTYPE,FSVER,PTTYPE,MODEL,TRAN,VENDOR,STATE,ALIGNMENT /dev/sdb
+```
+
+```
+# hdparm -t /dev/sdb
+# fdisk -l /dev/sdb
+# parted -s /dev/sdb print free
+
+# hdparm -t /dev/mapper/luks2_sdb
+# fdisk -l /dev/mapper/luks2_sdb 
+# parted -s /dev/mapper/luks2_sdb print free
 ```
 
 ##### Clean
@@ -54,6 +71,7 @@ Discarding blocks...Done.
 # dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
 # cryptsetup -v luksClose luks2_sdb
 # cryptsetup -v luksErase /dev/sdb
+# wipefs --offset 0x1fe /dev/sdb
 # wipefs --all --force /dev/sdb
 # sgdisk -v --zap --zap-all /dev/sdb
 ```
@@ -64,62 +82,6 @@ dd: error writing '/dev/sdb': No space left on device
 476933+0 records in
 476932+0 records out
 2000398934016 bytes (2.0 TB, 1.8 TiB) copied, 7379.92 s, 271 MB/s
-```
-```
-# smartctl -x /dev/sdb
-Device Model:     Samsung SSD 860 EVO 2TB
-User Capacity:    2,000,398,934,016 bytes [2.00 TB]
-SATA Version is:  SATA 3.1, 6.0 Gb/s (current: 3.0 Gb/s)
-```
-
-##### Test
-```
-# uname -rm
-5.15.145 x86_64
-```
-```
->>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    40932424039
->>>
-
-# dd bs=4M status=progress if=/dev/zero of=/dev/sdb
-2000162914304 bytes (2.0 TB, 1.8 TiB) copied, 7378 s, 271 MB/s 
-dd: error writing '/dev/sdb': No space left on device
-476933+0 records in
-476932+0 records out
-2000398934016 bytes (2.0 TB, 1.8 TiB) copied, 7379.92 s, 271 MB/s
-...
-
-# dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks1_sdb
-2000372629504 bytes (2.0 TB, 1.8 TiB) copied, 16923 s, 118 MB/s
-dd: error writing '/dev/mapper/luks1_sdb': No space left on device
-476932+0 records in
-476931+0 records out
-2000396836864 bytes (2.0 TB, 1.8 TiB) copied, 16941.2 s, 118 MB/s
-...
-
-# dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
-2000326492160 bytes (2.0 TB, 1.8 TiB) copied, 15491 s, 129 MB/s
-dd: error writing '/dev/mapper/luks2_sdb': No space left on device
-476929+0 records in
-476928+0 records out
-2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 15516.9 s, 129 MB/s
-
->>>
->>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
-```
-
-
-```
->>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    54435251877
->>>
-# dd bs=1M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb 
-2000355852288 bytes (2.0 TB, 1.8 TiB) copied, 16527 s, 121 MB/s
-dd: error writing '/dev/mapper/luks2_sdb': No space left on device
-1907714+0 records in
-1907713+0 records out
-2000382156800 bytes (2.0 TB, 1.8 TiB) copied, 16541.6 s, 121 MB/s
->>>
->>> 241 Total_LBAs_Written      -O--CK   099   099   000    -    58360790809
 ```
 
 
@@ -155,6 +117,128 @@ sdb                      8:16  disk  crypto_LUKS
 # hdparm -t /dev/mapper/HDD_luks2*
 ```
 
+##### Clean
+```
+# cryptsetup -v --type luks2 --allow-discards luksOpen /dev/sda luks2_sda
+No usable token is available.
+Enter passphrase for /dev/sda: 
+Key slot 0 unlocked.
+Command successful.
+```
+
+```
+# lsblk -o +fstype /dev/sda
+NAME                   MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS FSTYPE
+sda                      8:0    0  9,1T  0 disk              crypto_LUKS
+└─luks2_sda            253:0    0  9,1T  0 crypt             LVM2_member
+  ├─HDD_luks2_lvm2-lv1 253:1    0  7,3T  0 lvm               xfs
+  └─HDD_luks2_lvm2-lv2 253:2    0  1,8T  0 lvm               xfs
+
+# dmsetup ls
+HDD_luks2_lvm2-lv1	(253:1)
+HDD_luks2_lvm2-lv2	(253:2)
+luks2_sda	(253:0)
+
+# pvs && pvscan
+  PV                    VG             Fmt  Attr PSize  PFree
+  /dev/mapper/luks2_sda HDD_luks2_lvm2 lvm2 a--  <9,10t    0
+
+# vgscan 
+  Found volume group "HDD_luks2_lvm2" using metadata type lvm2
+
+# lvscan && lvs && lvdisplay -m
+  ACTIVE            '/dev/HDD_luks2_lvm2/lv1' [<7,28 TiB] inherit
+  ACTIVE            '/dev/HDD_luks2_lvm2/lv2' [<1,82 TiB] inherit
+```
+
+```
+# wipefs --offset 0x1fe /dev/HDD_luks2_lvm2/lv*
+wipefs: /dev/HDD_luks2_lvm2/lv1: offset 0x1fe not found
+wipefs: /dev/HDD_luks2_lvm2/lv2: offset 0x1fe not found
+
+# wipefs --all --force /dev/HDD_luks2_lvm2/lv*
+/dev/HDD_luks2_lvm2/lv1: 4 bytes were erased at offset 0x00000000 (xfs): 58 46 53 42
+/dev/HDD_luks2_lvm2/lv2: 4 bytes were erased at offset 0x00000000 (xfs): 58 46 53 42
+```
+
+```
+# vgchange -an
+  0 logical volume(s) in volume group "HDD_luks2_lvm2" now active
+
+# lvremove -v HDD_luks2_lvm2
+Do you really want to remove and DISCARD logical volume HDD_luks2_lvm2/lv1? [y/n]: y
+  Accepted input: [y]
+  Archiving volume group "HDD_luks2_lvm2" metadata (seqno 3).
+  Releasing logical volume "lv1"
+  Creating volume group backup "/etc/lvm/backup/HDD_luks2_lvm2" (seqno 4).
+  Logical volume "lv1" successfully removed
+Do you really want to remove and DISCARD logical volume HDD_luks2_lvm2/lv2? [y/n]: y
+  Accepted input: [y]
+  Releasing logical volume "lv2"
+  Creating volume group backup "/etc/lvm/backup/HDD_luks2_lvm2" (seqno 5).
+  Logical volume "lv2" successfully removed
+
+# vgremove -v HDD_luks2_lvm2
+  Archiving volume group "HDD_luks2_lvm2" metadata (seqno 5).
+  Removing physical volume "/dev/mapper/luks2_sda" from volume group "HDD_luks2_lvm2"
+  Volume group "HDD_luks2_lvm2" successfully removed
+
+# pvremove -v /dev/mapper/luks2_sda 
+  Labels on physical volume "/dev/mapper/luks2_sda" successfully wiped.
+```
+
+```
+# wipefs --offset 0x1fe /dev/mapper/luks2_sda 
+# wipefs --all --force /dev/mapper/luks2_sda
+# sgdisk -v --zap --zap-all /dev/mapper/luks2_sda
+# cryptsetup -v luksClose luks2_sda
+```
+
+```
+# cryptsetup -v luksErase /dev/sda
+# wipefs --offset 0x1fe /dev/sda
+# wipefs --all --force /dev/sda
+/dev/sda: 6 bytes were erased at offset 0x00000000 (crypto_LUKS): 4c 55 4b 53 ba be
+/dev/sda: 6 bytes were erased at offset 0x00004000 (crypto_LUKS): 53 4b 55 4c ba be
+```
+
+```
+# sgdisk -v --zap --zap-all /dev/sda
+Creating new GPT entries in memory.
+No problems found. 19532873661 free sectors (9.1 TiB) available in 1
+segments, the largest of which is 19532873661 (9.1 TiB) in size.
+GPT data structures destroyed! You may now partition the disk using fdisk or other utilities.
+GPT data structures destroyed! You may now partition the disk using fdisk or other utilities.
+```
+
+```
+# fdisk -l /dev/sda
+Disk /dev/sda: 9,1 TiB, 10000831348736 bytes, 19532873728 sectors
+Disk model: WDC WD101KFBX-68
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+# dd bs=4M status=progress if=/dev/zero of=/dev/sda
+    9357492224 bytes (9,4 GB, 8,7 GiB) copied,     7 s, 1,3 GB/s
+   11119099904 bytes ( 11 GB,  10 GiB) copied,    12 s, 926 MB/s 
+   34368126976 bytes ( 34 GB,  32 GiB) copied,   103 s, 334 MB/s
+  109165150208 bytes (109 GB, 102 GiB) copied,   406 s, 269 MB/s
+  319383666688 bytes (319 GB, 297 GiB) copied,  1256 s, 254 MB/s
+ 1303598071808 bytes (1,3 TB, 1,2 TiB) copied,  5313 s, 245 MB/s 
+ 2149324947456 bytes (2,1 TB, 2,0 TiB) copied,  8909 s, 241 MB/s 
+ 2431349948416 bytes (2,4 TB, 2,2 TiB) copied, 10131 s, 240 MB/s
+ 5444445667328 bytes (5,4 TB, 5,0 TiB) copied, 24099 s, 226 MB/s
+ 6575200665600 bytes (6,6 TB, 6,0 TiB) copied, 29938 s, 220 MB/s
+ 8138073833472 bytes (8,1 TB, 7,4 TiB) copied, 38940 s, 209 MB/s
+ 8751826337792 bytes (8,8 TB, 8,0 TiB) copied, 42899 s, 204 MB/s
+ 9999149432832 bytes ( 10 TB, 9,1 TiB) copied, 52172 s, 192 MB/s
+10000831348736 bytes ( 10 TB, 9,1 TiB) copied, 52186 s, 192 MB/s
+dd: error writing '/dev/sda': No space left on device
+2384385+0 records in
+2384384+0 records out
+10000831348736 bytes (10 TB, 9,1 TiB) copied, 52328,5 s, 191 MB/s
+```
 
 ## GPT
 На диске/устройстве `/dev/sdb` создадим таблицу GPT и в ней
