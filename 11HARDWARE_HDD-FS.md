@@ -4,7 +4,8 @@
 Device Model:     Samsung SSD 860 EVO 2TB
 User Capacity:    2,000,398,934,016 bytes [2.00 TB]
 SATA Version is:  SATA 3.1, 6.0 Gb/s (current: 3.0 Gb/s)
-
+```
+```
 # lsblk -o name,maj:min,type,fstype,label /dev/sdb
 NAME               MAJ:MIN TYPE  FSTYPE      LABEL
 sdb                  8:16  disk  crypto_LUKS 
@@ -68,14 +69,26 @@ Discarding blocks...Done.
 
 ##### Clean
 ```
-# dd bs=4M status=progress if=/dev/zero of=/dev/mapper/luks2_sdb
+# dd bs=4M status=progress conv=fsync if=/dev/urandom of=/dev/mapper/luks2_sdb
 # cryptsetup -v luksClose luks2_sdb
+```
+```
+# cryptsetup -v luksKillSlot /dev/sdb
+# cryptsetup -v luksKillSlot /dev/sdb 1
+# cryptsetup -v luksRemoveKey /dev/sdb
 # cryptsetup -v luksErase /dev/sdb
+```
+
+```
 # wipefs --offset 0x1fe /dev/sdb
 # wipefs --all --force /dev/sdb
+
 # sgdisk -v --zap --zap-all /dev/sdb
+# wipefs --offset 0x1fe /dev/sdb
+# wipefs --all --force /dev/sdb
 ```
 ```
+# shred --verbose --iterations=1 --zero /dev/sdb
 # dd bs=4M status=progress if=/dev/zero of=/dev/sdb
 2000162914304 bytes (2.0 TB, 1.8 TiB) copied, 7378 s, 271 MB/s 
 dd: error writing '/dev/sdb': No space left on device
@@ -393,6 +406,12 @@ sdb                             8:16   0  9,1T  0 disk
 * [Setup Encrypted Disk on Raspberry Pi](https://www.paulligocki.com/setup-encrypted-disk-on-raspberry-pi/)
 * [How To Linux Hard Disk Encryption With LUKS [ cryptsetup encrypt command ]](https://www.cyberciti.biz/security/howto-linux-hard-disk-encryption-with-luks-cryptsetup-command/)
 * [How to enable LUKS disk encryption with keyfile on Linux](https://www.cyberciti.biz/hardware/cryptsetup-add-enable-luks-disk-encryption-keyfile-linux/)
+
+### Restore LUKS
+* [restore sole LUKS 2 encrypted partition on HD after Windows created MSR and overwrote the partition table](https://superuser.com/questions/1893384/restore-sole-luks-2-encrypted-partition-on-hd-after-windows-created-msr-and-over)
+* [cryptsetup repair, Part One — Magic Bytes Recovery](https://unix.stackexchange.com/a/706071)
+* [cryptsetup repair, Part Two — Full Header Recovery](https://unix.stackexchange.com/a/741850)
+* [Recover deleted LUKS partition](https://unix.stackexchange.com/questions/364229/recover-deleted-luks-partition/)
 
 ### LVM
 * [Повесть о Linux и LVM](https://www.opennet.ru/docs/RUS/linux_lvm/)

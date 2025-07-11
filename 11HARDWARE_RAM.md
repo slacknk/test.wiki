@@ -43,6 +43,7 @@ https://community.amd.com/t5/processors/ryzen-5000-series-ecc-support/td-p/42878
 * [Linux Kernel Patch to Support ECC Memory on AMD Ryzen 5000 APUs](https://blog.zorinaq.com/ecc-on-amd-cezanne/)
 * [The mystery of ECC support on non x OEM 5000 series Ryzen CPUs](https://forum.level1techs.com/t/the-mystery-of-ecc-support-on-non-x-oem-5000-series-ryzen-cpus/197736)
 * [Неофициальная поддержка ECC (память с коррекцией ошибок) процессорами AMD](https://forum.ixbt.com/topic.cgi?id=8:26121)
+* [How would you verify that ECC memory works on your Ryzen system?](https://www.reddit.com/r/realAMD/comments/lcsdxq/how_would_you_verify_that_ecc_memory_works_on/)
 
 ### Why
 * [Linus Torvalds On The Importance Of ECC RAM, Calls Out Intel's "Bad Policies" Over ECC](https://www.phoronix.com/news/Linus-Torvalds-ECC)
