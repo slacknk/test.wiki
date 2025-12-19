@@ -416,3 +416,9 @@ sdb                             8:16   0  9,1T  0 disk
 ### LVM
 * [Повесть о Linux и LVM](https://www.opennet.ru/docs/RUS/linux_lvm/)
 * [Руководство администратора LVM - Red Hat Enterprise Linux](https://access.redhat.com/documentation/ru-ru/red_hat_enterprise_linux/6/html-single/logical_volume_manager_administration/index)
+
+### RAID
+* [Simple way to create RAID 1 array with LUKS encryption](https://medium.com/@qkwpkztvx/simple-way-to-create-raid-1-array-with-luks-encryption-01872a6e580a)
+* [HTGWA: Create a RAID array in Linux with mdadm](HTGWA: Create a RAID array in Linux with mdadm)
+* [Создание RAID в Linux с помощью mdadm. Отказоустойчивость дисков](https://www.dmosk.ru/miniinstruktions.php?mini=mdadm) (Работа с mdadm в Linux для организации RAID)
+* [raid0.luks.xfs stack tuning and SSD page/block sizes](https://bbs.archlinux.org/viewtopic.php?id=260880) / Installation / Arch Linux Forums
