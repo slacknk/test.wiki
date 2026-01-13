@@ -60,8 +60,8 @@ https://community.amd.com/t5/processors/ryzen-5000-series-ecc-support/td-p/42878
 
 ### MSI
 * > [На МЯСных АМ4 платах ECC функционал не реализован. В отличии от ГИГи, Асуса, АсРока](https://forum.ixbt.com/topic.cgi?id=9:70435)
-  * [WARNING! X470 GAMING PLUS] [MSI Support ECC](https://hardwarecanucks.com/forum/threads/ecc-memory-amds-ryzen-a-deep-dive-comment-thread.75041/page-8)
-  * [b550-pro vdh motherboard](https://forums.truenas.com/t/truenas-idle-power-savings-zen-3-ryzen-cpus-ecc-ram-and-kill-a-watt-an-adventure-begins/11848)
+* [WARNING! X470 GAMING PLUS] [MSI Support ECC](https://hardwarecanucks.com/forum/threads/ecc-memory-amds-ryzen-a-deep-dive-comment-thread.75041/page-8)
+* [b550-pro vdh motherboard](https://forums.truenas.com/t/truenas-idle-power-savings-zen-3-ryzen-cpus-ecc-ram-and-kill-a-watt-an-adventure-begins/11848)
 
 [![](https://forums.truenas.com/uploads/default/original/2X/0/0d613af23f0d8c1ddec12265e70339fb8c792980.png)](https://forums.truenas.com/t/truenas-idle-power-savings-zen-3-ryzen-cpus-ecc-ram-and-kill-a-watt-an-adventure-begins/11848)
 

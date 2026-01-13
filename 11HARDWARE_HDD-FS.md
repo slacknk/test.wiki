@@ -419,6 +419,7 @@ sdb                             8:16   0  9,1T  0 disk
 
 ### RAID
 * [Simple way to create RAID 1 array with LUKS encryption](https://medium.com/@qkwpkztvx/simple-way-to-create-raid-1-array-with-luks-encryption-01872a6e580a)
-* [HTGWA: Create a RAID array in Linux with mdadm](HTGWA: Create a RAID array in Linux with mdadm)
+* [HTGWA: Create a RAID array in Linux with mdadm](https://www.jeffgeerling.com/blog/2021/htgwa-create-raid-array-linux-mdadm)
 * [Создание RAID в Linux с помощью mdadm. Отказоустойчивость дисков](https://www.dmosk.ru/miniinstruktions.php?mini=mdadm) (Работа с mdadm в Linux для организации RAID)
 * [raid0.luks.xfs stack tuning and SSD page/block sizes](https://bbs.archlinux.org/viewtopic.php?id=260880) / Installation / Arch Linux Forums
+* [Luks->Raid vs. Raid->Luks](https://www.reddit.com/r/DataHoarder/comments/jw0sf0/luksraid_vs_raidluks/)
