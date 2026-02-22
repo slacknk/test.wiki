@@ -268,12 +268,13 @@ segments, the largest of which is 2014 (1007.0 KiB) in size.
 ```
 
 ##### LUKS2
-
+```
 # DISK=sda7
 # umount luks2_${DISK}
 # cryptsetup -v --type luks2 luksClose luks2_${DISK}
 # cryptsetup -v --type luks2 --allow-discards luksOpen /dev/${DISK} luks2_${DISK}
-
+```
+```
 # cryptsetup -v --type luks2 luksDump /dev/${DISK} &> /tmp/$( date +'%Y%m%d__%H%M%S' ).luksDump_${DISK}
 # cryptsetup -v status /dev/mapper/luks2_${DISK}
 /dev/mapper/luks2_sda7 is active and is in use.
@@ -288,22 +289,25 @@ segments, the largest of which is 2014 (1007.0 KiB) in size.
   mode:    read/write
   flags:   discards 
 Command successful.
-
+```
 
 ##### MDADM
-
+```
 # DISK="md127"
 # umount /dev/${DISK}
 # mdadm --stop /dev/${DISK}
 # mdadm --assemble --scan
-
+```
+```
 # mdadm --verbose --query /dev/${DISK}
 # cat /proc/mdstat
-
+```
+```
 # mdadm --detail --scan /dev/${DISK}
 # mdadm --detail --scan
 # mdadm --verbose --examine --scan
-
+```
 # mdadm --verbose --detail /dev/${DISK}
 # mdadm --verbose --examine /dev/dm-1
 # mdadm --verbose --examine /dev/dm-2
+```
