@@ -1,4 +1,3 @@
-# Hardware-Data
 ```
 # dmesg -T | grep -i ata1
 [Sat Jan 24 03:55:01 2026] ata1: SATA max UDMA/133 abar m2048@0xc0617000 port 0xc0617100 irq 24
