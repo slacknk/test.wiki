@@ -7,9 +7,10 @@ User Capacity:    320,072,933,376 bytes [320 GB]
 Form Factor:      2.5 inches
 SATA Version is:  SATA 2.6, 3.0 Gb/s (current: 3.0 Gb/s)
 ```
-* `Short self-test routine recommended polling time:      (   1) minutes.`
-* `Extended self-test routine recommended polling time:   (  81) minutes.`
-* `Conveyance self-test routine recommended polling time: (   2) minutes.`
+```
+Short self-test routine recommended polling time:      (   1) minutes.
+Extended self-test routine recommended polling time:   (  81) minutes.
+Conveyance self-test routine recommended polling time: (   2) minutes.
 ```
 
 
