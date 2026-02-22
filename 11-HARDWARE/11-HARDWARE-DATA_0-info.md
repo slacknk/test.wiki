@@ -30,6 +30,8 @@ Checksum: correct
 	Physical Sector size:                   512 bytes
 ```
 
+## SMART Disks
+> smartctl - Control and Monitor Utility for Self-Monitoring,  Analysis  and  Reporting Technology (SMART) Disks.
 ```
 # smartctl -x /dev/$DISK > /tmp/$( date +'%Y%m%d__%H%M%S' ).smartctl-x
 # smartctl --health --attributes --log=error --log=selftest /dev/$DISK
