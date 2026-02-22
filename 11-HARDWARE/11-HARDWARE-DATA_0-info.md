@@ -77,7 +77,7 @@ Num  Test_Description    Status                  Remaining  LifeTime(hours)  LBA
 ```
 
 
-## Current FS
+## Current FS and Table
 ```
 # blkid -s TYPE -s PTTYPE /dev/$DISK /dev/sda /dev/sdb
 /dev/sdc: PTTYPE="gpt"
