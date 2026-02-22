@@ -1,4 +1,4 @@
-## Hardware-Data
+# Hardware-Data
 ```
 # dmesg -T | grep -i ata1
 [Sat Jan 24 03:55:01 2026] ata1: SATA max UDMA/133 abar m2048@0xc0617000 port 0xc0617100 irq 24
@@ -74,7 +74,7 @@ Num  Test_Description    Status                  Remaining  LifeTime(hours)  LBA
 ```
 
 
-##### Current FS
+## Current FS
 ```
 # blkid -s TYPE -s PTTYPE /dev/$DISK /dev/sda /dev/sdb
 /dev/sdc: PTTYPE="gpt"
@@ -267,7 +267,7 @@ segments, the largest of which is 2014 (1007.0 KiB) in size.
 --------------------------------------------------------------------------------
 ```
 
-##### LUKS2
+## LUKS2
 ```
 # DISK=sda7
 # umount luks2_${DISK}
@@ -291,7 +291,7 @@ segments, the largest of which is 2014 (1007.0 KiB) in size.
 Command successful.
 ```
 
-##### MDADM
+## MDADM
 ```
 # DISK="md127"
 # umount /dev/${DISK}
