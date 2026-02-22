@@ -61,6 +61,7 @@
 
 ### [[Оборудование|11-HARDWARE]]
 * [[Диски: Info|11-HARDWARE-DATA_0_info]]
+* [[Диски: Проверка|11-HARDWARE-DATA_9_test]]
 * [[Оборудование: HDD|11HARDWARE_HDD]]
 * [[Оборудование: HDD_FS|11HARDWARE_HDD-FS]]
 * [[Оборудование: RAM|11HARDWARE_RAM]]
