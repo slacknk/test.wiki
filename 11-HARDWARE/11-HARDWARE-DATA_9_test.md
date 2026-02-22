@@ -1,26 +1,30 @@
+## S.M.A.R.T.
+> Self-Monitoring,  Analysis  and  Reporting Technology (SMART)
+```
+Model Family:     Seagate Laptop HDD
+Device Model:     ST320LT012
+User Capacity:    320,072,933,376 bytes [320 GB]
+Form Factor:      2.5 inches
+SATA Version is:  SATA 2.6, 3.0 Gb/s (current: 3.0 Gb/s)
+
+Short self-test routine recommended polling time: 	 (   1) minutes.
+Extended self-test routine recommended polling time: 	 (  81) minutes.
+Conveyance self-test routine recommended polling time: 	 (   2) minutes.
+```
+
+
 ## BADBLOCKS
 > badblocks - search a device for bad blocks
 ```
-DISK="sda"
+# DISK="sda"
+# badblocks -svw -t random -o /tmp/badblocks.svw-t_random_${DISK} /dev/${DISK}
 ```
-
-> `-v     Verbose mode.  Will write the number of read errors, write errors and data- corruptions to stderr.`
-> `-s     Show the progress of the scan by writing out rough percentage completion of the current badblocks pass over the disk.  Note that badblocks may do multiple test passes over the disk, in particular if the -p or -w option is requested by the user.`
 ```
 # badblocks -vs /dev/${DISK}
+# badblocks -vsn /dev/${DISK}
+# badblocks -vsw -t random /dev/${DISK}
+# badblocks -vsw /dev/${DISK}
 ```
-
-> `-n     Use non-destructive read-write mode.  By default only a non-destructive read-only test is done.  This option must not be combined with the -w option, as they are mutually exclusive.`
-```
-# badblocks -vs -n /dev/${DISK}
-```
-
-> `-w     Use  write-mode  test.  With this option, badblocks scans for bad blocks by writing some patterns (0xaa, 0x55, 0xff, 0x00) on every block of the device, reading every block and comparing the contents.  This option may not be combined with the -n option, as they are mutually exclusive.`
-```
-# badblocks -vs -w -t random /dev/${DISK}
-# badblocks -vs -n /dev/${DISK}
-```
-
 
 
 
@@ -36,3 +40,4 @@ DISK="sda"
 * https://wiki.archlinux.org/title/Badblocks >
 * https://wiki.archlinux.org/title/S.M.A.R.T. >
 * https://wiki.bitplan.com/index.php/Bad_Block_Howto >
+***
