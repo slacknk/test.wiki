@@ -37,14 +37,28 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 # badblocks -vsw /dev/${DISK} # write-mode test
 ```
 
-
-
-
-
-
-
-
-
+### Badblocks-Alternatives
+https://wiki.archlinux.org/title/Badblocks#Alternatives
+> Since badblocks was originally written to verify floppy disks, its design isn’t construed for modern HDDs. 
+> With sizes such as 18 TB drives, even the regular tip to use -b 4096 won’t help anymore. 
+> https://www.reddit.com/r/DataHoarder/comments/fbst8m/alternative_to_badblocks/
+```
+DISK="sda"
+# cryptsetup open /dev/${DISK} ${DISK}_plain --type plain --cipher aes-xts-plain64
+# shred -v -n 0 -z /dev/mapper/${DISK}_plain
+shred: /dev/mapper/sdc_plain: pass 1/1 (000000)...
+shred: /dev/mapper/sdc_plain: pass 1/1 (000000)...279MiB/299GiB 0%
+shred: /dev/mapper/sdc_plain: pass 1/1 (000000)...298GiB/299GiB 99%
+shred: /dev/mapper/sdc_plain: pass 1/1 (000000)...299GiB/299GiB 100%
+```
+```
+# cmp -b /dev/zero /dev/mapper/${DISK}_plain 
+cmp: EOF on /dev/mapper/sdc_plain after byte 320072933376, in line 1
+```
+```
+# cryptsetup -v luksClose ${DISK}_plain 
+Command successful.
+```
 
 
 ## Links
@@ -52,9 +66,3 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 * https://wiki.archlinux.org/title/S.M.A.R.T. >
 * https://wiki.bitplan.com/index.php/Bad_Block_Howto >
 ***
-https://wiki.archlinux.org/title/Badblocks#Alternatives
-> Since badblocks was originally written to verify floppy disks, its design isn’t construed for modern HDDs. 
-> With sizes such as 18 TB drives, even the regular tip to use -b 4096 won’t help anymore. 
-> https://www.reddit.com/r/DataHoarder/comments/fbst8m/alternative_to_badblocks/
-***
-
