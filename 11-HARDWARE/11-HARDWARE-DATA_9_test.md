@@ -17,10 +17,10 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 ## BADBLOCKS
 > badblocks - search a device for bad blocks
 ```
-# DISK="sda"
 # badblocks -svw -t random -o /tmp/badblocks.svw-t_random_${DISK} /dev/${DISK}
 ```
 ```
+# DISK="sda"
 # badblocks -vs /dev/${DISK}
 # badblocks -vsn /dev/${DISK}
 # badblocks -vsw -t random /dev/${DISK}
