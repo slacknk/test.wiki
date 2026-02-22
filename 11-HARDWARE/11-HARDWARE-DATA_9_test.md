@@ -1,5 +1,3 @@
-`# DISK="sda"`
-
 ## S.M.A.R.T.
 > Self-Monitoring,  Analysis  and  Reporting Technology (SMART)
 ```
@@ -19,6 +17,7 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 # smartctl --log=selective /dev/${DISK}
 ```
 ```
+# DISK="sda"
 # smartctl --test=conveyance /dev/${DISK}
 # smartctl --test=short /dev/${DISK}
 # smartctl --test=long /dev/${DISK}
@@ -33,7 +32,15 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 ```
 # DISK="sda"
 # badblocks -vs /dev/${DISK}
+```
+
+> `-n -- Use non-destructive read-write mode`
+```
 # badblocks -vsn /dev/${DISK}
+```
+
+> `-w -- Use write-mode test`
+```
 # badblocks -vsw -t random /dev/${DISK}
 # badblocks -vsw /dev/${DISK}
 ```
