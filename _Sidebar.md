@@ -59,8 +59,8 @@
 [[Шрифты|09PKGS9FONTS]]
 10DISTUPGRADE
 
-### Оборудование
-* [[Оборудование|11-HARDWARE]]
+### [[Оборудование|11-HARDWARE]]
+* [[Диски: Info|11-HARDWARE-DATA_0-info]]
 * [[Оборудование: HDD|11HARDWARE_HDD]]
 * [[Оборудование: HDD_FS|11HARDWARE_HDD-FS]]
 * [[Оборудование: RAM|11HARDWARE_RAM]]
