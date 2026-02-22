@@ -32,16 +32,8 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 ```
 # DISK="sda"
 # badblocks -vs /dev/${DISK}
-```
-
-> `-n -- Use non-destructive read-write mode`
-```
-# badblocks -vsn /dev/${DISK}
-```
-
-> `-w -- Use write-mode test`
-```
-# badblocks -vsw -t random /dev/${DISK}
+# badblocks -vsn /dev/${DISK} # non-destructive read-write mode
+# badblocks -vsw -t random /dev/${DISK} # write-mode test
 # badblocks -vsw /dev/${DISK}
 ```
 
