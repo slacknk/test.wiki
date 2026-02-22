@@ -298,14 +298,18 @@ Command successful.
 # mdadm --stop /dev/${DISK}
 # mdadm --assemble --scan
 ```
+
 ```
 # mdadm --verbose --query /dev/${DISK}
 # cat /proc/mdstat
 ```
+
 ```
 # mdadm --detail --scan /dev/${DISK}
 # mdadm --detail --scan
 # mdadm --verbose --examine --scan
+```
+
 ```
 # mdadm --verbose --detail /dev/${DISK}
 # mdadm --verbose --examine /dev/dm-1
