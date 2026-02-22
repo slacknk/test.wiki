@@ -60,7 +60,7 @@
 10DISTUPGRADE
 
 ### Оборудование
-* [[Оборудование|11-HARDWARE.md]]
+* [[Оборудование|11-HARDWARE/11-HARDWARE]]
 * [[Оборудование: HDD|11HARDWARE_HDD]]
 * [[Оборудование: HDD_FS|11HARDWARE_HDD-FS]]
 * [[Оборудование: RAM|11HARDWARE_RAM]]
