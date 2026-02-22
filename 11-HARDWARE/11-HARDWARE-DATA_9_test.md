@@ -1,3 +1,5 @@
+`# DISK="sda"`
+
 ## S.M.A.R.T.
 > Self-Monitoring,  Analysis  and  Reporting Technology (SMART)
 ```
@@ -6,18 +8,27 @@ Device Model:     ST320LT012
 User Capacity:    320,072,933,376 bytes [320 GB]
 Form Factor:      2.5 inches
 SATA Version is:  SATA 2.6, 3.0 Gb/s (current: 3.0 Gb/s)
-```
-```
+
 Short self-test routine recommended polling time:      (   1) minutes.
 Extended self-test routine recommended polling time:   (  81) minutes.
 Conveyance self-test routine recommended polling time: (   2) minutes.
-```
 
+# smartctl --capabilities /dev/${DISK}
+# smartctl --log=error /dev/${DISK}
+# smartctl --log=selftest /dev/${DISK}
+# smartctl --log=selective /dev/${DISK}
+```
+```
+# smartctl --test=conveyance /dev/${DISK}
+# smartctl --test=short /dev/${DISK}
+# smartctl --test=long /dev/${DISK}
+# smartctl -t select,0-max /dev/${DISK}
+```
 
 ## BADBLOCKS
 > badblocks - search a device for bad blocks
 ```
-# badblocks -svw -t random -o /tmp/badblocks.svw-t_random_${DISK} /dev/${DISK}
+# badblocks -svw -t random -o /tmp/_${DISK}_badblocks.svw-t_random /dev/${DISK}
 ```
 ```
 # DISK="sda"
