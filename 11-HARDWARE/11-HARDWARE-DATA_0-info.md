@@ -19,6 +19,8 @@
     speed: 6.0 Gb/s type: SSD serial: <filter> rev: 1.08 scheme: MBR
 ```
 
+## hdparm
+> hdparm - get/set SATA/IDE device parameters
 ```
 # hdparm -INTt /dev/${DISK} > /tmp/$( date +'%Y%m%d__%H%M%S' ).hdparm-INTt
 # hdparm -INTt /dev/${DISK} && hdparm -I /dev/${DISK} | grep 'Sector size:'
