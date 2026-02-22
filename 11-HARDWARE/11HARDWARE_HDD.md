@@ -121,4 +121,4 @@ Setting reserved blocks percentage to 0% (0 blocks)
 Флаги диска: 
 ```
 
-
+* [SATA-to-MOLEX Adapter: Safety, Fire Risk & 4.5A Limit Guide](https://www.faceofit.com/sata-to-molex-adapter/)

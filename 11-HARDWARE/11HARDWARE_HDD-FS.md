@@ -423,3 +423,4 @@ sdb                             8:16   0  9,1T  0 disk
 * [Создание RAID в Linux с помощью mdadm. Отказоустойчивость дисков](https://www.dmosk.ru/miniinstruktions.php?mini=mdadm) (Работа с mdadm в Linux для организации RAID)
 * [raid0.luks.xfs stack tuning and SSD page/block sizes](https://bbs.archlinux.org/viewtopic.php?id=260880) / Installation / Arch Linux Forums
 * [Luks->Raid vs. Raid->Luks](https://www.reddit.com/r/DataHoarder/comments/jw0sf0/luksraid_vs_raidluks/)
+* [mdadm change homehost – mdadm change name](http://www.infotinks.com/mdadm-change-homehost-mdadm-change-name/)

@@ -95,3 +95,6 @@ PidFile /var/run/tor/tor.pid
 * [Default port 8999 issue](https://github.com/qbittorrent/qBittorrent/issues/10341) - CLOSED
 > Stop using default port 8999. Instead set a random port on installation. If there are more than 1 user on same IP using same port it will cause port conflicts. If someone using lets say two desktop and they haven't changed the port on qbittorrent then there'll also be port conflicts. So please change this default port and set something random like other clients out there.
 >> Yes, and the randomized port should be in the 49160-65534 range to avoid conflicts, which every guide to optimizing Bittorrent recommends.
+
+## Status
+* [Status of all torrents stuck at [F] Downloading](https://github.com/qbittorrent/qBittorrent/issues/7628) - CLOSED

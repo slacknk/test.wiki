@@ -57,10 +57,10 @@
 09PKGS3GAMES.md
 
 [[Шрифты|09PKGS9FONTS]]
-
-### Другое
 10DISTUPGRADE
-* [[Оборудование|11HARDWARE]]
+
+### Оборудование
+* [[Оборудование|11-HARDWARE/11-HARDWARE.md]]
 * [[Оборудование: HDD|11HARDWARE_HDD]]
 * [[Оборудование: HDD_FS|11HARDWARE_HDD-FS]]
 * [[Оборудование: RAM|11HARDWARE_RAM]]
