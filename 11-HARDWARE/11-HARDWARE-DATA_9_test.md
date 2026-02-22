@@ -33,8 +33,8 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 # DISK="sda"
 # badblocks -vs /dev/${DISK}
 # badblocks -vsn /dev/${DISK} # non-destructive read-write mode
-# badblocks -vsw -t random /dev/${DISK} # write-mode test
-# badblocks -vsw /dev/${DISK}
+# badblocks -vsw -t random /dev/${DISK}
+# badblocks -vsw /dev/${DISK} # write-mode test
 ```
 
 
@@ -52,3 +52,9 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 * https://wiki.archlinux.org/title/S.M.A.R.T. >
 * https://wiki.bitplan.com/index.php/Bad_Block_Howto >
 ***
+* https://wiki.archlinux.org/title/Badblocks#Alternatives
+> Since badblocks was originally written to verify floppy disks, its design isn’t construed for modern HDDs. 
+> With sizes such as 18 TB drives, even the regular tip to use -b 4096 won’t help anymore. 
+> https://www.reddit.com/r/DataHoarder/comments/fbst8m/alternative_to_badblocks/
+***
+
