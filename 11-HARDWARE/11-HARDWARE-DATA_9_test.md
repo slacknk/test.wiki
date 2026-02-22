@@ -21,7 +21,7 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 # smartctl --test=conveyance /dev/${DISK}
 # smartctl --test=short /dev/${DISK}
 # smartctl --test=long /dev/${DISK}
-# smartctl -t select,0-max /dev/${DISK}
+# smartctl --test=select,0-max /dev/${DISK}
 ```
 
 ## BADBLOCKS
@@ -42,7 +42,7 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 > With sizes such as 18 TB drives, even the regular tip to use -b 4096 won’t help anymore. 
 > https://www.reddit.com/r/DataHoarder/comments/fbst8m/alternative_to_badblocks/
 ```
-DISK="sda"
+# DISK="sda"
 # cryptsetup open /dev/${DISK} ${DISK}_plain --type plain --cipher aes-xts-plain64
 # shred -v -n 0 -z /dev/mapper/${DISK}_plain
 shred: /dev/mapper/sdc_plain: pass 1/1 (000000)...
