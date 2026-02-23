@@ -4,6 +4,8 @@
 Model Family:     Seagate Laptop HDD
 Device Model:     ST320LT012
 User Capacity:    320,072,933,376 bytes [320 GB]
+Sector Sizes:     512 bytes logical, 4096 bytes physical
+Rotation Rate:    5400 rpm
 Form Factor:      2.5 inches
 SATA Version is:  SATA 2.6, 3.0 Gb/s (current: 3.0 Gb/s)
 
@@ -17,7 +19,6 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 # smartctl --log=selective /dev/${DISK}
 ```
 ```
-# DISK="sda"
 # smartctl --test=conveyance /dev/${DISK}
 # smartctl --test=short /dev/${DISK}
 # smartctl --test=long /dev/${DISK}
@@ -27,10 +28,9 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 ## BADBLOCKS
 > badblocks - search a device for bad blocks
 ```
-# badblocks -svw -t random -o /tmp/_${DISK}_badblocks.svw-t_random /dev/${DISK}
+# badblocks -svw -t random -o /tmp/$( date +'%Y%m%d__%H%M%S' )_${DISK}_badblocks.svw-t_random /dev/${DISK}
 ```
 ```
-# DISK="sda"
 # badblocks -vs /dev/${DISK}
 # badblocks -vsn /dev/${DISK} # non-destructive read-write mode
 # badblocks -vsw -t random /dev/${DISK}
@@ -42,7 +42,6 @@ Conveyance self-test routine recommended polling time: (   2) minutes.
 > With sizes such as 18 TB drives, even the regular tip to use -b 4096 won’t help anymore. 
 > https://www.reddit.com/r/DataHoarder/comments/fbst8m/alternative_to_badblocks/
 ```
-# DISK="sda"
 # cryptsetup open /dev/${DISK} ${DISK}_plain --type plain --cipher aes-xts-plain64
 # shred -v -n 0 -z /dev/mapper/${DISK}_plain
 shred: /dev/mapper/sdc_plain: pass 1/1 (000000)...
@@ -59,9 +58,14 @@ cmp: EOF on /dev/mapper/sdc_plain after byte 320072933376, in line 1
 Command successful.
 ```
 
+## FS
+```
+# fsck -vcck /dev/${DISK}1
+# mkfs.ext2 -cc /dev/${DISK}
+```
 
 ## Links
-* https://wiki.archlinux.org/title/Badblocks >
-* https://wiki.archlinux.org/title/S.M.A.R.T. >
-* https://wiki.bitplan.com/index.php/Bad_Block_Howto >
+* https://wiki.archlinux.org/title/Badblocks
+* https://wiki.archlinux.org/title/S.M.A.R.T.
+* https://wiki.bitplan.com/index.php/Bad_Block_Howto
 ***

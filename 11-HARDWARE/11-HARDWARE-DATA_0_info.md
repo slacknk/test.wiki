@@ -22,8 +22,11 @@
 ## hdparm
 > hdparm - get/set SATA/IDE device parameters
 ```
-# hdparm -INTt /dev/${DISK} > /tmp/$( date +'%Y%m%d__%H%M%S' ).hdparm-INTt
+# hdparm -INTt /dev/${DISK} > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.hdparm-INTt
+```
+```
 # hdparm -INTt /dev/${DISK} && hdparm -I /dev/${DISK} | grep 'Sector size:'
+...
 Checksum: correct
  max sectors   = 250069680/250069680, HPA is disabled
  Timing cached reads:   7226 MB in  1.99 seconds = 3622.69 MB/sec
@@ -35,8 +38,8 @@ Checksum: correct
 ## SMART Disks
 > smartctl - Control and Monitor Utility for Self-Monitoring,  Analysis  and  Reporting Technology (SMART) Disks.
 ```
-# smartctl -x /dev/$DISK > /tmp/$( date +'%Y%m%d__%H%M%S' ).smartctl-x
-# smartctl --health --attributes --log=error --log=selftest /dev/$DISK
+# smartctl -x /dev/$DISK > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.smartctl-x
+# smartctl --health --attributes --log=error --log=selftest --log=selective /dev/$DISK
 SMART overall-health self-assessment test result: PASSED
 
 SMART Attributes Data Structure revision number: 1
@@ -74,6 +77,8 @@ Num  Test_Description    Status                  Remaining  LifeTime(hours)  LBA
 # 8  Short offline       Completed without error       00%     38700         -
 # 9  Short offline       Completed without error       00%     46601         -
 #10  Short offline       Completed without error       00%     46601         -
+
+Selective Self-tests/Logging not supported
 ```
 
 
@@ -230,7 +235,7 @@ Error: Partition doesn't exist.
 
 ```
 # for s in {print,first-in-largest,first-aligned-in-largest,end-of-largest,display-alignment,verify}; do \
-echo -e "> sgdisk --${s} /dev/${DISK}" && sgdisk --${s} /dev/${DISK} && echo -e " \
+echo -e "> sgdisk --${s} /dev/${DISK}" && sgdisk --${s} /dev/${DISK} && echo -e "\
 --------------------------------------------------------------------------------"; done
 > sgdisk --first-in-largest /dev/sdc
 34
@@ -272,7 +277,6 @@ segments, the largest of which is 2014 (1007.0 KiB) in size.
 
 ## LUKS2
 ```
-# DISK=sda7
 # umount luks2_${DISK}
 # cryptsetup -v --type luks2 luksClose luks2_${DISK}
 # cryptsetup -v --type luks2 --allow-discards luksOpen /dev/${DISK} luks2_${DISK}
@@ -296,7 +300,6 @@ Command successful.
 
 ## MDADM
 ```
-# DISK="md127"
 # umount /dev/${DISK}
 # mdadm --stop /dev/${DISK}
 # mdadm --assemble --scan
