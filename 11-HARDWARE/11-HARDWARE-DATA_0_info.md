@@ -39,6 +39,7 @@ Checksum: correct
 > smartctl - Control and Monitor Utility for Self-Monitoring,  Analysis  and  Reporting Technology (SMART) Disks.
 ```
 # smartctl -x /dev/$DISK > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.smartctl-x
+# smartctl -a /dev/$DISK > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.smartctl-a
 # smartctl --health --attributes --log=error --log=selftest --log=selective /dev/$DISK
 SMART overall-health self-assessment test result: PASSED
 
