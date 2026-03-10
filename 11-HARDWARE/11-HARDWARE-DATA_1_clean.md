@@ -1,3 +1,4 @@
+<!-- ####################################################################### -->
 ## MDADM
 ```
 # for i in {9..1} ; do mdadm --zero-superblock --force /dev/${DISK}${i} ; done
@@ -10,6 +11,7 @@
 # wipefs --force --all /dev/${DISK}
 ```
 
+<!-- ####################################################################### -->
 ## LUKS2
 ```
 # cryptsetup -v --type luks2 --allow-discards luksOpen /dev/${DISK}1 luks2_${DISK}1
@@ -33,6 +35,7 @@
 # cryptsetup -v luksErase /dev/${DISK}1
 ```
 
+<!-- ####################################################################### -->
 ## Disk
 ```
 # for i in {9..1} ; do wipefs --force --offset 0x1fe /dev/${DISK}${i} ; done
@@ -40,17 +43,26 @@
 # wipefs --force --offset 0x1fe /dev/${DISK}
 # wipefs --force --all /dev/${DISK}
 ```
-
 ```
 # dd count=1 status=progress if=/dev/zero of=/dev/${DISK}
 # dd bs=4M status=progress conv=fsync if=/dev/random of=/dev/${DISK}
 # dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/${DISK}
+# shred --verbose --iterations=1 --random-source=/dev/random --zero /dev/${DISK}
 ```
-
+```
+# blkdiscard --verbose --force --secure /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+blkdiscard: /dev/sdc: BLKSECDISCARD ioctl failed: Operation not supported
+```
 ```
 # blkdiscard --verbose --force --zeroout --secure /dev/${DISK}
 blkdiscard: Operation forced, data will be lost!
 blkdiscard: /dev/sdc: BLKSECDISCARD ioctl failed: Operation not supported
+```
+```
+# blkdiscard --verbose --force --secure --zeroout /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+/dev/sdc: Zero-filled 320072933376 bytes from the offset 0
 ```
 ```
 # blkdiscard --verbose --force --zeroout /dev/${DISK}
@@ -71,14 +83,14 @@ blkdiscard: Operation forced, data will be lost!
 ```
 ***
 
-
+<!-- ####################################################################### -->
 ## Links
 * https://wiki.archlinux.org/title/Solid_state_drive/Memory_cell_clearing
 * https://wiki.gentoo.org/wiki/Secure_wipe
 * [differences between random and urandom](https://stackoverflow.com/questions/23712581/differences-between-random-and-urandom)
   * > For cryptographic purposes you should really use `/dev/random` because of nature of data it returns. Possible waiting should be considered as acceptable tradeoff for the sake of security, IMO. When you need random data fast, you should use `/dev/urandom` of course.
 
-
+<!-- ####################################################################### -->
 ## Logs
 
 #### SECURITY_ERASE

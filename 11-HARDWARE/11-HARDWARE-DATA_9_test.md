@@ -21,6 +21,12 @@
 # smartctl --test=long /dev/${DISK}
 # smartctl --test=select,0-max /dev/${DISK}
 ```
+```
+# watch "smartctl -a /dev/${DISK}|grep progress -i -A 1"
+```
+* `[[ "$( smartctl -l selective /dev/${DISK} | awk '/^ *1/{print $4}' )" == "Self_test_in_progress" ]]; \`
+  * `# smartctl -l selective /dev/${DISK} | awk '/^ *1/{print $4,$5,$6,$7}'`
+  * `# smartctl -l  selftest /dev/${DISK} | awk '/^# 1/' | grep Extended | grep 'Self-test routine in progress'`
 
 ## BADBLOCKS
 > badblocks - search a device for bad blocks

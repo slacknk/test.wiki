@@ -1,14 +1,3 @@
-## HDD
-* [Как узнать информацию о жестких дисках (серийный номер, модель, интерфейс)](https://linux-notes.org/kak-uznat-informatsiyu-o-zhestkih-diskah-serijny-j-nomer-model-interfejs/)
-```
-# hdparm -i /dev/sda
-Model=PLEXTOR PX-128M5Pro,..
-```
-```
-# smartctl --all /dev/sda | grep Model
-Model Family:     Plextor M3/M5/M6 Series SSDs
-Device Model:     PLEXTOR PX-128M5Pro
-```
 
 ```
 # smartctl -x /dev/sda
@@ -120,5 +109,3 @@ Setting reserved blocks percentage to 0% (0 blocks)
 Таблица разделов: unknown
 Флаги диска: 
 ```
-
-* [SATA-to-MOLEX Adapter: Safety, Fire Risk & 4.5A Limit Guide](https://www.faceofit.com/sata-to-molex-adapter/)

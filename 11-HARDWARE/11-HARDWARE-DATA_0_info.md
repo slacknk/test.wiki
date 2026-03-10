@@ -14,6 +14,7 @@
 ```
 
 ```
+# udisks --show-info /dev/$DISK > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.udisks-show-info
 # inxi -z -dxxx | grep -A1 /dev/$DISK
   ID-1: /dev/sda vendor: Plextor model: PX-128M5Pro size: 119.24 GiB
     speed: 6.0 Gb/s type: SSD serial: <filter> rev: 1.08 scheme: MBR
@@ -22,7 +23,7 @@
 ## hdparm
 > hdparm - get/set SATA/IDE device parameters
 ```
-# hdparm -INTt /dev/${DISK} > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.hdparm-INTt
+# hdparm -INTt /dev/${DISK} &> /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.hdparm-INTt
 ```
 ```
 # hdparm -INTt /dev/${DISK} && hdparm -I /dev/${DISK} | grep 'Sector size:'
@@ -235,7 +236,7 @@ Error: Partition doesn't exist.
 ```
 
 ```
-# for s in {print,first-in-largest,first-aligned-in-largest,end-of-largest,display-alignment,verify}; do \
+# for s in {first-in-largest,first-aligned-in-largest,end-of-largest,display-alignment,print,verify}; do \
 echo -e "> sgdisk --${s} /dev/${DISK}" && sgdisk --${s} /dev/${DISK} && echo -e "\
 --------------------------------------------------------------------------------"; done
 > sgdisk --first-in-largest /dev/sdc
@@ -278,8 +279,6 @@ segments, the largest of which is 2014 (1007.0 KiB) in size.
 
 ## LUKS2
 ```
-# umount luks2_${DISK}
-# cryptsetup -v --type luks2 luksClose luks2_${DISK}
 # cryptsetup -v --type luks2 --allow-discards luksOpen /dev/${DISK} luks2_${DISK}
 ```
 ```
@@ -297,6 +296,10 @@ segments, the largest of which is 2014 (1007.0 KiB) in size.
   mode:    read/write
   flags:   discards 
 Command successful.
+```
+```
+# umount luks2_${DISK}
+# cryptsetup -v --type luks2 luksClose luks2_${DISK}
 ```
 
 ## MDADM
@@ -322,4 +325,23 @@ Command successful.
 # mdadm --verbose --examine /dev/dm-1
 # mdadm --verbose --examine /dev/dm-2
 ```
+
+## Links
+* [SATA-to-MOLEX Adapter: Safety, Fire Risk & 4.5A Limit Guide](https://www.faceofit.com/sata-to-molex-adapter/)
+* [Как узнать информацию о жестких дисках (серийный номер, модель, интерфейс)](https://linux-notes.org/kak-uznat-informatsiyu-o-zhestkih-diskah-serijny-j-nomer-model-interfejs/)
+
+## Notes
+[FAQ : Винчестеры (HDD) : S.M.A.R.T. (SMART) : Описание SMART](https://www.bestor.spb.ru/v3/faq?cat_id=1037&subcat_id=1114&faq_id=1115)
+```
+>  01 01 Raw Read Error Rate	      частота ошибок при чтении данных с диска
+>  03 03 Spin-Up Time                 время раскрутки пакета дисков из состояния покоя до рабочей скорости
+>  05 05 Reallocated Sectors Count    число операций переназначения секторов
+>  07 07 Seek Error Rate	      частота ошибок при позиционировании блока головок
+>  10 0A Spin-Up Retry Count	      число повторных попыток раскрутки дисков до рабочей скорости, в случае если первая попытка была неудачной.
+> 196 C4 Reallocation Event Count     Число операций переназначения
+> 197 C5 Current Pending Sector Count В поле хранится число секторов, являющихся кандидатами на замену
+> 198 C6 Uncorrectable Sector Count   число неисправимых ошибок при обращении к сектору
+> 220 DC Disk Shift	              Дистанция смещения блока дисков относительно шпинделя
+```
+
 ***
