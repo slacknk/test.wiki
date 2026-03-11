@@ -66,23 +66,20 @@ sdd         298.1G        disk  crypto_LUKS 2
 > gptfdisk: Homepage: http://sourceforge.net/projects/gptfdisk/
 > ```
 ```
-# DISK=sdc ; fdisk -l /dev/${DISK} && smartctl --attributes /dev/${DISK}
+# DISK=sdc ; fdisk -l /dev/${DISK} && smartctl --attributes --log=error /dev/${DISK}
 ```
 ```
 # for i in {9..1} ; do wipefs --offset 0x1fe /dev/${DISK}${i} ; done
 # for i in {9..1} ; do wipefs --all /dev/${DISK}${i} ; done
 # wipefs --force --offset 0x1fe /dev/${DISK}
 # wipefs --force --all /dev/${DISK}
-```
-```
 # dd count=1 status=progress if=/dev/zero of=/dev/${DISK}
 # dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/${DISK}
-# smartctl --attributes /dev/${DISK}
+# smartctl --attributes --log=error /dev/${DISK}
 ```
 ```
-# blkdiscard --verbose --force --secure /dev/${DISK}
-# blkdiscard --verbose --force --zeroout /dev/${DISK}
-# smartctl --attributes /dev/${DISK}
+# blkdiscard --verbose --force --secure /dev/${DISK} && smartctl --attributes --log=error /dev/${DISK}
+# blkdiscard --verbose --force /dev/${DISK} && smartctl --attributes --log=error /dev/${DISK}
 ```
 
 <!-- ####################################################################### -->
@@ -120,7 +117,9 @@ sdc            298.1G gpt    disk
 # mkdir -pv /tmp/luks2_${DISK}1
 # mount --types xfs --options noatime,discard /dev/mapper/luks2_${DISK}1 /tmp/luks2_${DISK}1
 # cd /tmp/luks2_${DISK}1
-# LOG="/tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}"
+```
+```
+LOG="/tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}"
 ```
 ```
 # for i in {1,10,100} ; \
@@ -139,9 +138,9 @@ for i in \
 ```
 # smartctl -x /dev/$DISK &> ${LOG}.smartctl-x
 # hdparm -INTt /dev/${DISK} &> ${LOG}.hdparm-INTt
-# udisks --show-info /dev/${DISK} > ${LOG}.udisks_show-info
-# cryptsetup -v --type luks2 luksDump /dev/${DISK}1 &> ${LOG}1.luksDump
-# cryptsetup -v status /dev/mapper/luks2_${DISK}1 &> /${LOG}1.luks_status
+# udisks --show-info /dev/${DISK} > ${LOG}.udisks--show-info
+# cryptsetup -v --type luks2 luksDump /dev/${DISK}1 &> ${LOG}1.cryptsetup_luksDump
+# cryptsetup -v status /dev/mapper/luks2_${DISK}1 &> /${LOG}1.cryptsetup_status
 ```
 ```
 # smartctl --attributes /dev/${DISK}

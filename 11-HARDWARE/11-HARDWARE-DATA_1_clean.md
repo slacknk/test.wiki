@@ -1,4 +1,5 @@
 <!-- ####################################################################### -->
+<!-- ####################################################################### -->
 ## MDADM
 ```
 # for i in {9..1} ; do mdadm --zero-superblock --force /dev/${DISK}${i} ; done
@@ -11,6 +12,7 @@
 # wipefs --force --all /dev/${DISK}
 ```
 
+<!-- ####################################################################### -->
 <!-- ####################################################################### -->
 ## LUKS2
 ```
@@ -35,6 +37,7 @@
 # cryptsetup -v luksErase /dev/${DISK}1
 ```
 
+<!-- ####################################################################### -->
 <!-- ####################################################################### -->
 ## Disk
 ```
@@ -84,12 +87,15 @@ blkdiscard: Operation forced, data will be lost!
 ***
 
 <!-- ####################################################################### -->
+<!-- ####################################################################### -->
 ## Links
 * https://wiki.archlinux.org/title/Solid_state_drive/Memory_cell_clearing
 * https://wiki.gentoo.org/wiki/Secure_wipe
 * [differences between random and urandom](https://stackoverflow.com/questions/23712581/differences-between-random-and-urandom)
   * > For cryptographic purposes you should really use `/dev/random` because of nature of data it returns. Possible waiting should be considered as acceptable tradeoff for the sake of security, IMO. When you need random data fast, you should use `/dev/urandom` of course.
 
+
+<!-- ####################################################################### -->
 <!-- ####################################################################### -->
 ## Logs
 
