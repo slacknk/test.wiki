@@ -1,5 +1,8 @@
 Before, see 'DATA_INFO' and '_CLEAN.md' for clean/erase data
 ***
+```
+# LANG=en_US.UTF-8 ; DISK=sda ; fdisk -l /dev/${DISK} && smartctl --attributes --log=error /dev/${DISK}
+```
 
 <!-- ####################################################################### -->
 # FDE
@@ -66,9 +69,6 @@ sdd         298.1G        disk  crypto_LUKS 2
 > gptfdisk: Homepage: http://sourceforge.net/projects/gptfdisk/
 > ```
 ```
-# DISK=sdc ; fdisk -l /dev/${DISK} && smartctl --attributes --log=error /dev/${DISK}
-```
-```
 # for i in {9..1} ; do wipefs --offset 0x1fe /dev/${DISK}${i} ; done
 # for i in {9..1} ; do wipefs --all /dev/${DISK}${i} ; done
 # wipefs --force --offset 0x1fe /dev/${DISK}
@@ -129,7 +129,7 @@ do dd if=/dev/zero of=tempfile bs=${i}M count=1024 oflag=direct && sleep 10s \
 --------------------------------------------------------------------------------" ; done &> ${LOG}1.dd
 ```
 ```
-for i in \
+# for i in \
 'NAME,SIZE,PTTYPE,TYPE,MODEL,TRAN,VENDOR,STATE,REV,ALIGNMENT' \
 'NAME,SIZE,PTTYPE,TYPE,FSTYPE,FSVER,LABEL,PARTTYPENAME,PARTLABEL,PARTFLAGS' \
 'NAME,SIZE,PTTYPE,TYPE,FSTYPE,FSVER,LABEL,PARTTYPE' ; do lsblk -o $i /dev/${DISK} && echo -e "\
@@ -140,10 +140,10 @@ for i in \
 # hdparm -INTt /dev/${DISK} &> ${LOG}.hdparm-INTt
 # udisks --show-info /dev/${DISK} > ${LOG}.udisks--show-info
 # cryptsetup -v --type luks2 luksDump /dev/${DISK}1 &> ${LOG}1.cryptsetup_luksDump
-# cryptsetup -v status /dev/mapper/luks2_${DISK}1 &> /${LOG}1.cryptsetup_status
+# cryptsetup -v status /dev/mapper/luks2_${DISK}1 &> ${LOG}1.cryptsetup_status
 ```
 ```
-# smartctl --attributes /dev/${DISK}
+# smartctl --attributes --log=error /dev/${DISK}
 # cd - && umount /tmp/luks2_${DISK}1
 # cryptsetup -v --type luks2 luksClose luks2_${DISK}1 && udisks --detach /dev/${DISK}
 ```
@@ -181,7 +181,26 @@ for i in \
 <!-- ####################################################################### -->
 # Logs
 ```
-hdd-sata2_fde_luks2_xfs # for i in {1,10,100} ; \
+[ 860EVO ]-< gpt_luks2_xfs >-( sata-usb3 )-{ i3-3217U @ 1.80GHz } # for i in {1,10,100} ; \
+do dd if=/dev/zero of=tempfile bs=${i}M count=1024 oflag=direct | grep copied && sleep 20s \
+&& dd if=tempfile of=/dev/null bs=${i}M count=1024 iflag=direct | grep copied && sleep 15s \
+&& rm -v tempfile && sleep 10s && echo -e "\
+--------------------------------------------------------------------------------" ; done
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 17.6182 s, 60.9 MB/s
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 22.1553 s, 48.5 MB/s
+--------------------------------------------------------------------------------
+10737418240 bytes (11 GB, 10 GiB) copied, 95.4595 s, 112 MB/s
+10737418240 bytes (11 GB, 10 GiB) copied, 143.098 s, 75.0 MB/s
+--------------------------------------------------------------------------------
+107374182400 bytes (107 GB, 100 GiB) copied, 857.309 s, 125 MB/s
+107374182400 bytes (107 GB, 100 GiB) copied, 720.046 s, 149 MB/s
+--------------------------------------------------------------------------------
+```
+
+
+
+```
+hdd-sata2-usb3_fde_luks2_xfs # for i in {1,10,100} ; \
 do dd if=/dev/zero of=tempfile bs=${i}M count=1024 oflag=direct && sleep 10s \
 && dd if=tempfile of=/dev/null bs=${i}M count=1024 iflag=direct && sleep 10s \
 && rm -v tempfile && sleep 10s && echo -e "\
@@ -212,7 +231,7 @@ removed 'tempfile'
 --------------------------------------------------------------------------------
 ```
 ```
-hdd-sata2_fde_luks2_xfs # for i in {0,00,000} ; \
+hdd-sata2-usb3_fde_luks2_xfs # for i in {0,00,000} ; \
 do dd if=/dev/zero of=tempfile bs=1M count=100${i} oflag=direct && sleep 10s \
 && dd if=tempfile of=/dev/null bs=1M count=100${i} iflag=direct && sleep 10s \
 && rm -v tempfile && sleep 10s && echo -e "\
