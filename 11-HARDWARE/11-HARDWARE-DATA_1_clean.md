@@ -17,21 +17,21 @@
 ## LUKS2
 ```
 # cryptsetup -v --type luks2 --allow-discards luksOpen /dev/${DISK}1 luks2_${DISK}1
-```
-```
+
 # wipefs --force --offset 0x1fe /dev/mapper/luks2_${DISK}1
 # wipefs --force --all /dev/mapper/luks2_${DISK}1
+
 # dd count=1 status=progress if=/dev/zero of=/dev/mapper/luks2_${DISK}1
 # dd bs=4M status=progress conv=fsync if=/dev/random of=/dev/mapper/luks2_${DISK}1
 # dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/mapper/luks2_${DISK}1
+
 # shred --verbose --iterations=1 --random-source=/dev/random --zero /dev/mapper/luks2_${DISK}1
 ```
 ```
 # cryptsetup -v --type luks2 luksClose luks2_${DISK}1
 
-# cryptsetup -v luksKillSlot /dev/${DISK} 1
-# cryptsetup -v luksKillSlot /dev/${DISK} 0
-# cryptsetup -v luksKillSlot /dev/${DISK}
+# cryptsetup -v luksKillSlot /dev/${DISK}1 1
+# cryptsetup -v luksKillSlot /dev/${DISK}1 0
 
 # cryptsetup -v luksRemoveKey /dev/${DISK}1
 # cryptsetup -v luksErase /dev/${DISK}1
@@ -73,7 +73,8 @@ blkdiscard: Operation forced, data will be lost!
 /dev/sdc: Zero-filled 320072933376 bytes from the offset 0
 ```
 
-
+<!-- ####################################################################### -->
+<!-- ####################################################################### -->
 #### SECURITY_ERASE
 ```
 # hdparm --security-set-pass NULL /dev/${DISK}
@@ -125,7 +126,8 @@ security_password: "PasSWorD"
  Issuing SECURITY_ERASE command, password="PasSWorD", user=user
 ```
 
-
+***
+<!-- ####################################################################### -->
 #### cryptsetup.log
 ```
 # cryptsetup -v luksRemoveKey /dev/${DISK}1
@@ -154,7 +156,8 @@ Are you sure? (Type 'yes' in capital letters): YES
 Command successful
 ```
 
-
+***
+<!-- ####################################################################### -->
 #### wipefs_gpt_luks2.log
 ```
 # for i in {9..1} ; do wipefs --force --offset 0x1fe /dev/${DISK}${i} ; done
@@ -191,6 +194,8 @@ wipefs: error: /dev/sdc2: probing initialization failed: No such file or directo
 /dev/sdc: 8 bytes were erased at offset 0x4a85d55e00 (gpt): 45 46 49 20 50 41 52 54
 ```
 
+***
+<!-- ####################################################################### -->
 #### shred.log
 ```
 # shred --verbose --iterations=1 --zero /dev/mapper/luks2_${DISK}1
@@ -226,6 +231,8 @@ shred: /dev/mapper/luks2_sdc1: pass 2/2 (000000)...298GiB/299GiB 99%
 shred: /dev/mapper/luks2_sdc1: pass 2/2 (000000)...299GiB/299GiB 100%
 ```
 
+***
+<!-- ####################################################################### -->
 #### dd.log
 ```
 # dd bs=4M status=progress conv=fsync if=/dev/urandom of=/dev/mapper/luks2_${DISK}1
@@ -267,6 +274,8 @@ dd: error writing '/dev/mapper/luks2_sdc1': No space left on device
 320054755328 bytes (320 GB, 298 GiB) copied, 4515 s, 70.9 MB/s
 ```
 
+***
+<!-- ####################################################################### -->
 ```
 # dd count=1 status=progress if=/dev/zero of=/dev/${DISK}
 1+0 records in
@@ -274,6 +283,8 @@ dd: error writing '/dev/mapper/luks2_sdc1': No space left on device
 512 bytes copied, 0.342474 s, 1.5 kB/s
 ```
 
+***
+<!-- ####################################################################### -->
 ```
 # dd bs=4M status=progress conv=fsync if=/dev/urandom of=/dev/${DISK}
    687865856 bytes (688 MB, 656 MiB) copied,    4 s, 171  MB/s
@@ -310,11 +321,6 @@ dd: error writing '/dev/sdc': No space left on device
 320072933376 bytes (320 GB, 298 GiB) copied, 4459.33 s, 71.8 MB/s
 ```
 
-
-*****
-
 ***
-
-*
-
-**
+*****
+<!-- ####################################################################### -->
