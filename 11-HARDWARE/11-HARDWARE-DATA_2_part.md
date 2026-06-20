@@ -74,8 +74,8 @@ sdd         298.1G        disk  crypto_LUKS 2
 # for i in {9..1} ; do wipefs --all /dev/${DISK}${i} ; done
 # wipefs --force --offset 0x1fe /dev/${DISK}
 # wipefs --force --all /dev/${DISK}
-# dd count=1 status=progress if=/dev/zero of=/dev/${DISK}
-# dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/${DISK}
+# dd status=progress conv=fsync count=1 if=/dev/zero of=/dev/${DISK}
+# dd status=progress conv=fsync bs=4M if=/dev/zero of=/dev/${DISK}
 # smartctl --attributes --log=error /dev/${DISK}
 ```
 ```
@@ -184,7 +184,7 @@ do dd if=/dev/zero of=tempfile bs=${i}M count=1024 oflag=direct && sleep 10s \
 # smartctl -x /dev/${DISK}
 # hdparm -t /dev/${DISK} && sleep 30s && echo -e "\
 --------------------------------------------------------------------------------" &&
-for i in {1,10,20} ; \
+for i in {1,5,10} ; \
 do dd if=/dev/zero of=tempfile bs=${i}M count=1024 oflag=direct && sleep 30s \
 && dd if=tempfile of=/dev/null bs=${i}M count=1024 iflag=direct && sleep 30s \
 && rm -v tempfile && sleep 1m && echo -e "\

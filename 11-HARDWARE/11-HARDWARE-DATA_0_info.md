@@ -14,8 +14,10 @@
 ```
 
 ```
-# udisks --show-info /dev/$DISK > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.udisks-show-info
-# inxi -z -dxxx | grep -A1 /dev/$DISK
+# udisks --show-info /dev/${DISK} > /tmp/$( date +'%Y%m%d-%H%M%S' )_${DISK}.udisks-show-info
+# lsscsi
+# grep . /sys/class/block/${DISK}/device/model
+# inxi -z -dxxx | grep -A1 /dev/${DISK}
   ID-1: /dev/sda vendor: Plextor model: PX-128M5Pro size: 119.24 GiB
     speed: 6.0 Gb/s type: SSD serial: <filter> rev: 1.08 scheme: MBR
 ```
@@ -140,6 +142,7 @@ sdc     7.5G gpt    disk
 ```
 
 ```
+# parted /dev/${DISK} --script unit s --script print free
 # for i in {compact,kb,kib,B,s} ; \
 do parted /dev/${DISK} --script unit ${i} --script print free && echo -e "\
 --------------------------------------------------------------------------------"; done \
@@ -324,6 +327,42 @@ Command successful.
 # mdadm --verbose --detail /dev/${DISK}
 # mdadm --verbose --examine /dev/dm-1
 # mdadm --verbose --examine /dev/dm-2
+```
+
+## USB-flash
+```
+# inxi -Dxxx -z
+# lsblk -o 'NAME,SIZE,PTTYPE,TYPE,FSTYPE,MODEL,TRAN,VENDOR,STATE,REV,ALIGNMENT' /dev/${DISK}
+# hdparm -t /dev/${DISK}
+# lsblk -o \
+'NAME,SIZE,PTTYPE,TYPE,FSTYPE,FSVER,PARTTYPE,PARTTYPENAME,PARTLABEL,LABEL,ALIGNMENT,MODEL,TRAN,VENDOR,STATE,REV' \
+/dev/${DISK} && echo -e "\
+--------------------------------------------------------------------------------"
+```
+
+```
+# mkdrip -p /tmp/${DISK}1
+# mount /dev/${DISK}1 /tmp/${DISK}1
+# cd /tmp/${DISK}1
+```
+```
+[10Tb] # hdparm -t /dev/${DISK} && echo -e "\
+--------------------------------------------------------------------------------" && \
+for i in {1,4,10} ; do \
+sync && sleep 20s && dd if=/dev/zero of=tempfile bs=${i}M count=1000 oflag=direct ; \
+sync && sleep 20s && dd if=tempfile of=/dev/null bs=${i}M count=1000 iflag=direct ; \
+sync && sleep 10s && rm -v tempfile && echo -e "\
+-------------------------------------------------------- [ $( date +%H:%M:%S ) ]" ; done
+```
+```
+# hdparm -t /dev/${DISK} && echo -e "\
+--------------------------------------------------------------------------------" \
+&& for i in {1,10,100,200,500,1000,1024 } ; do \
+sync && sleep 20s && \
+sync && sleep 20s && dd if=/dev/zero of=tempfile bs=${i}M count=1000 oflag=direct ; \
+sync && sleep 20s && dd if=tempfile of=/dev/null bs=${i}M count=1000 iflag=direct ; \
+sync && sleep 10s && rm -v tempfile && echo -e "\
+-------------------------------------------------------- [ $( date +%H:%M:%S ) ]" ; done
 ```
 
 ## Links

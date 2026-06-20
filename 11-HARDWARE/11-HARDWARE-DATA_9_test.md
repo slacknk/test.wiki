@@ -1,3 +1,4 @@
+<!-- ####################################################################### -->
 ## S.M.A.R.T.
 > Self-Monitoring,  Analysis  and  Reporting Technology (SMART)
 ```
@@ -28,6 +29,7 @@
   * `# smartctl -l selective /dev/${DISK} | awk '/^ *1/{print $4,$5,$6,$7}'`
   * `# smartctl -l  selftest /dev/${DISK} | awk '/^# 1/' | grep Extended | grep 'Self-test routine in progress'`
 
+<!-- ####################################################################### -->
 ## BADBLOCKS
 > badblocks - search a device for bad blocks
 ```
@@ -58,6 +60,7 @@ cmp: EOF on /dev/mapper/sdc_plain after byte 320072933376, in line 1
 Command successful.
 ```
 
+<!-- ####################################################################### -->
 ## FS
 ```
 util-linux-2.37.4-x86_64-3_slack15.0:sbin/mkfs
@@ -80,12 +83,69 @@ e2fsprogs-1.46.5-x86_64-1:sbin/fsck.ext4dev
 # wipefs --force --all /dev/${DISK}
 ```
 
+<!-- ####################################################################### -->
+## F3
+```
+f3: f3 (Fight Flash Fraud)
+f3:
+f3: F3 is an open source Linux software to test flash memory capacity.
+f3:
+f3: F3 is composed of two binaries: f3write, and f3read. f3write fills a
+f3: file system up with 1GB files named NNNN.fff, where N is a number,
+f3: whereas, f3read validates those files.  If the content of all NNNN.fff
+f3: files is valid, the memory is fine.  The last file may be less than
+f3: 1GB since f3write takes all available space for data.
+f3:
+f3: Project URL: http://oss.digirati.com.br/f3/
+```
+```
+# DISK=sdc
+# [ ! -d /tmp/${DISK}1 ] && mkdir -p /tmp/${DISK}1
+# mount /dev/${DISK}1 /tmp/${DISK}1
+# \
+dd if=/dev/zero of=tempfile bs=1M count=1024 oflag=direct ; sync && sleep 20s && \
+dd if=tempfile of=/dev/null bs=1M count=1024 iflag=direct ; sync && sleep 20s && \
+rm -v tempfile && sync && sleep 20s && echo -e "\
+--------------------------------------------------------------------------------" \
+&& echo -e ">$( hdparm -t /dev/${DISK} | grep 'Timing buffered disk reads:' )" \
+&& echo -e "\
+--------------------------------------------------------------------------------" \
+&& f3probe --destructive --time-ops /dev/${DISK} && echo -e "\
+--------------------------------------------------------------------------------"
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 49.8716 s, 21.5 MB/s
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 24.2691 s, 44.2 MB/s
+--------------------------------------------------------------------------------
+> Timing buffered disk reads: 114 MB in  3.04 seconds =  37.47 MB/sec
+--------------------------------------------------------------------------------
+Good news: The device `/dev/sdc' is the real thing
+
+Device geometry:
+	         *Usable* size: 14.84 GB (31116288 blocks)
+	        Announced size: 14.84 GB (31116288 blocks)
+	                Module: 16.00 GB (2^34 Bytes)
+	Approximate cache size: 0.00 Byte (0 blocks), need-reset=no
+	   Physical block size: 512.00 Byte (2^9 Bytes)
+
+Probe time: 1'38"
+ Operation: total time / count = avg time
+      Read: 408.9ms / 4814 = 84us
+     Write: 1'35" / 4192321 = 22us
+     Reset: 0us / 1 = 0us
+--------------------------------------------------------------------------------
+```
+
+
+
+
+
+<!-- ####################################################################### -->
 ## Links
 * https://wiki.archlinux.org/title/Badblocks
 * https://wiki.archlinux.org/title/S.M.A.R.T.
 * https://wiki.bitplan.com/index.php/Bad_Block_Howto
 
 
+<!-- ####################################################################### -->
 ## Logs
 
 ### Seagate Laptop HDD
