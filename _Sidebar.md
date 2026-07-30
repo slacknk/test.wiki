@@ -61,13 +61,16 @@
 
 
 ### [[Оборудование|11-HARDWARE]]
-* HDD/SDD/Flash:
-  * [[Диски: Информация|11-HARDWARE-DATA_0_info]]
-  * [[Диски: Чистка|11-HARDWARE-DATA_1_clean]]
-  * [[Диски: Разметка|11-HARDWARE-DATA_2_part]]
-  * [[Диски: Проверка|11-HARDWARE-DATA_9_test]]
+##### HDD/SDD/Flash:
+* [[Диски: Информация|11-HARDWARE-DATA_0_info]]
+* [[Диски: Чистка|11-HARDWARE-DATA_1_clean]]
+* [[Диски: Разметка|11-HARDWARE-DATA_2_part]]
+* [[Диски: Проверка|11-HARDWARE-DATA_9_test]]
+
 * [[Оборудование: HDD|11HARDWARE_HDD]]
 * [[Оборудование: HDD_FS|11HARDWARE_HDD-FS]]
+
+##### 
 * [[Оборудование: RAM|11HARDWARE_RAM]]
 * [[LILO|12LILO]]
 * [[Настройка часов|13DATE]]
