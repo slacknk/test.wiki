@@ -61,6 +61,9 @@
 
 
 ### [[Оборудование|11-HARDWARE]]
+* [[RAM|11HARDWARE_RAM]]
+* [[LILO|12LILO]]
+* [[Настройка часов|13DATE]]
 * Данные:
   * [[Диски: Информация|11-HARDWARE-DATA_0_info]]
   * [[Диски: Чистка|11-HARDWARE-DATA_1_clean]]
@@ -69,10 +72,6 @@
 * [[Оборудование: HDD|11HARDWARE_HDD]]
 * [[Оборудование: HDD_FS|11HARDWARE_HDD-FS]]
 
-##### 
-* [[Оборудование: RAM|11HARDWARE_RAM]]
-* [[LILO|12LILO]]
-* [[Настройка часов|13DATE]]
 
 
 ### Напоследок
