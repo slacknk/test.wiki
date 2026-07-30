@@ -61,6 +61,7 @@
 
 
 ### [[Оборудование|11-HARDWARE]]
+
 * [[Диски: Информация|11-HARDWARE-DATA_0_info]]
   * [[Диски: Чистка|11-HARDWARE-DATA_1_clean]]
   * [[Диски: Разметка|11-HARDWARE-DATA_2_part]]
