@@ -48,11 +48,11 @@
 ```
 ```
 # dd count=1 status=progress if=/dev/zero of=/dev/${DISK}
-# dd bs=4M status=progress conv=fsync if=/dev/random of=/dev/${DISK}
 # dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/${DISK}
 ```
 ```
 # dd count=1 status=progress if=/dev/zero of=/dev/${DISK}
+# dd bs=4M status=progress conv=fsync if=/dev/random of=/dev/${DISK}
 # dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/${DISK}
 ```
 ```
