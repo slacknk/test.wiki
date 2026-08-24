@@ -58,28 +58,23 @@
 ```
 # shred --verbose --iterations=1 --random-source=/dev/random --zero /dev/${DISK}
 ```
+<!-- ####################################################################### -->
 ```
 # blkdiscard --verbose --force --secure /dev/${DISK}
 blkdiscard: Operation forced, data will be lost!
-blkdiscard: /dev/sdc: BLKSECDISCARD ioctl failed: Operation not supported
-```
-```
-# blkdiscard --verbose --force --zeroout --secure /dev/${DISK}
-blkdiscard: Operation forced, data will be lost!
-blkdiscard: /dev/sdc: BLKSECDISCARD ioctl failed: Operation not supported
-```
-```
-# blkdiscard --verbose --force --secure --zeroout /dev/${DISK}
-blkdiscard: Operation forced, data will be lost!
-/dev/sdc: Zero-filled 320072933376 bytes from the offset 0
+blkdiscard: BLKSECDISCARD: /dev/sda ioctl failed: Operation not supported
 ```
 ```
 # blkdiscard --verbose --force --zeroout /dev/${DISK}
 blkdiscard: Operation forced, data will be lost!
-/dev/sdc: Zero-filled 320072933376 bytes from the offset 0
+/dev/sda: Zero-filled 120034123776 bytes from the offset 0
+```
+```
+# blkdiscard --verbose --force /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+/dev/sda: Discarded 120034123776 bytes from the offset 0
 ```
 
-<!-- ####################################################################### -->
 <!-- ####################################################################### -->
 #### SECURITY_ERASE
 ```
@@ -87,11 +82,14 @@ blkdiscard: Operation forced, data will be lost!
 # hdparm --security-erase NULL /dev/${DISK}
 ```
 
+<!-- ####################################################################### -->
 ***
 ```
 # udisks --detach /dev/${DISK}
 ```
 ***
+<!-- ####################################################################### -->
+
 
 <!-- ####################################################################### -->
 <!-- ####################################################################### -->
@@ -100,15 +98,17 @@ blkdiscard: Operation forced, data will be lost!
 * https://wiki.gentoo.org/wiki/Secure_wipe
 * [differences between random and urandom](https://stackoverflow.com/questions/23712581/differences-between-random-and-urandom)
   * > For cryptographic purposes you should really use `/dev/random` because of nature of data it returns. Possible waiting should be considered as acceptable tradeoff for the sake of security, IMO. When you need random data fast, you should use `/dev/urandom` of course.
-
-
 <!-- ####################################################################### -->
 <!-- ####################################################################### -->
+
+
 ## Logs
 
+<!-- ####################################################################### -->
 #### SECURITY_ERASE
 
 ##### NULL
+<!-- ####################################################################### -->
 ```
 # hdparm --security-set-pass NULL /dev/${DISK}
 security_password: ""
@@ -122,6 +122,7 @@ security_password: ""
 ```
 
 ##### PasSWorD
+<!-- ####################################################################### -->
 ```
 # hdparm --user-master u --security-set-pass PasSWorD /dev/${DISK}
 security_password: "PasSWorD"
@@ -131,7 +132,7 @@ security_password: "PasSWorD"
 security_password: "PasSWorD"
  Issuing SECURITY_ERASE command, password="PasSWorD", user=user
 ```
-
+<!-- ####################################################################### -->
 ***
 <!-- ####################################################################### -->
 #### cryptsetup.log
@@ -149,7 +150,7 @@ Are you sure? (Type 'yes' in capital letters): YES
 Key slot 0 removed.
 Command successful.
 ```
-
+<!-- ####################################################################### -->
 ```
 # cryptsetup -v luksErase /dev/${DISK}1
 
@@ -162,6 +163,44 @@ Are you sure? (Type 'yes' in capital letters): YES
 Command successful
 ```
 
+<!-- ####################################################################### -->
+***
+<!-- ####################################################################### -->
+#### blkdiscard.log
+```
+(ssd-ngff):~# blkdiscard --secure /dev/${DISK}
+blkdiscard: BLKSECDISCARD: /dev/sda ioctl failed: Operation not supported
+
+(ssd-ngff):~# blkdiscard --verbose --force --secure /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+blkdiscard: BLKSECDISCARD: /dev/sda ioctl failed: Operation not supported
+
+(ssd-ngff):~# blkdiscard --verbose --force --zeroout --secure /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+blkdiscard: BLKSECDISCARD: /dev/sda ioctl failed: Operation not supported
+
+(ssd-ngff):~# blkdiscard --verbose --force --secure --zeroout /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+/dev/sda: Zero-filled 120034123776 bytes from the offset 0
+```
+```
+(ssd-ngff):~# blkdiscard --force /dev/${DISK}
+blkdiscard: Operation forced, data will be lost
+
+(ssd-ngff):~# blkdiscard --verbose /dev/${DISK}
+/dev/sda: Discarded 120034123776 bytes from the offset 0
+
+(ssd-ngff):~# blkdiscard --verbose --force /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+/dev/sda: Discarded 120034123776 bytes from the offset 0
+
+(ssd-ngff):~# blkdiscard --verbose --force --zeroout /dev/${DISK}
+blkdiscard: Operation forced, data will be lost!
+/dev/sda: Zero-filled 120034123776 bytes from the offset 0
+
+```
+
+<!-- ####################################################################### -->
 ***
 <!-- ####################################################################### -->
 #### wipefs_gpt_luks2.log
@@ -200,6 +239,7 @@ wipefs: error: /dev/sdc2: probing initialization failed: No such file or directo
 /dev/sdc: 8 bytes were erased at offset 0x4a85d55e00 (gpt): 45 46 49 20 50 41 52 54
 ```
 
+<!-- ####################################################################### -->
 ***
 <!-- ####################################################################### -->
 #### shred.log
@@ -237,9 +277,10 @@ shred: /dev/mapper/luks2_sdc1: pass 2/2 (000000)...298GiB/299GiB 99%
 shred: /dev/mapper/luks2_sdc1: pass 2/2 (000000)...299GiB/299GiB 100%
 ```
 
+<!-- ####################################################################### -->
 ***
 <!-- ####################################################################### -->
-#### dd.log
+#### dd.log_urandom
 ```
 # dd bs=4M status=progress conv=fsync if=/dev/urandom of=/dev/mapper/luks2_${DISK}1
   2709520384 bytes (2.7 GB, 2.5 GiB) copied,   22 s, 123  MB/s
@@ -254,6 +295,8 @@ dd: error writing '/dev/mapper/luks2_sdc1': No space left on device
 76307+0 records out
 320054755328 bytes (320 GB, 298 GiB) copied, 4523.88 s, 70.7 MB/s
 ```
+
+#### dd.log_random
 ```
 # dd bs=4M status=progress conv=fsync if=/dev/random of=/dev/mapper/luks2_${DISK}1
   2353004544 bytes (2.4 GB, 2.2 GiB) copied,   21 s, 112  MB/s
@@ -267,6 +310,8 @@ dd: error writing '/dev/mapper/luks2_sdc1': No space left on device
 76307+0 records out
 320054755328 bytes (320 GB, 298 GiB) copied, 4524.51 s, 70.7 MB/s
 ```
+
+#### dd.log_null
 ```
 # dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/mapper/luks2_${DISK}1
 131491430400 bytes (131 GB, 122 GiB) copied, 1561 s, 84.2 MB/s
@@ -280,51 +325,12 @@ dd: error writing '/dev/mapper/luks2_sdc1': No space left on device
 320054755328 bytes (320 GB, 298 GiB) copied, 4515 s, 70.9 MB/s
 ```
 
-***
-<!-- ####################################################################### -->
+#### dd.log
 ```
 # dd count=1 status=progress if=/dev/zero of=/dev/${DISK}
 1+0 records in
 1+0 records out
 512 bytes copied, 0.342474 s, 1.5 kB/s
-```
-
-***
-<!-- ####################################################################### -->
-```
-# dd bs=4M status=progress conv=fsync if=/dev/urandom of=/dev/${DISK}
-   687865856 bytes (688 MB, 656 MiB) copied,    4 s, 171  MB/s
-  9751756800 bytes (9.8 GB, 9.1 GiB) copied,  106 s, 92.0 MB/s
-147731775488 bytes (148 GB, 138 GiB) copied, 1747 s, 84.6 MB/s
-320067338240 bytes (320 GB, 298 GiB) copied, 4436 s, 72.2 MB/s
-dd: error writing '/dev/sdc': No space left on device
-76312+0 records in
-76311+0 records out
-320072933376 bytes (320 GB, 298 GiB) copied, 4465.42 s, 71.7 MB/s
-```
-```
-# dd bs=4M status=progress conv=fsync if=/dev/random of=/dev/${DISK}
-   494927872 bytes (495 MB, 472 MiB) copied,    3 s, 164  MB/s
-  4206886912 bytes (4.2 GB, 3.9 GiB) copied,   41 s, 103  MB/s
-128039518208 bytes (128 GB, 119 GiB) copied, 1495 s, 85.6 MB/s
-263641366528 bytes (264 GB, 246 GiB) copied, 3411 s, 77.3 MB/s
-320067338240 bytes (320 GB, 298 GiB) copied, 4443 s, 72.0 MB/s
-dd: error writing '/dev/sdc': No space left on device
-76312+0 records in
-76311+0 records out
-320072933376 bytes (320 GB, 298 GiB) copied, 4465.04 s, 71.7 MB/s
-```
-```
-# dd bs=4M status=progress conv=fsync if=/dev/zero of=/dev/${DISK}
-  1312817152 bytes (1.3 GB, 1.2 GiB) copied,    6 s, 218  MB/s
- 78920024064 bytes ( 79 GB,  74 GiB) copied,  893 s, 88.4 MB/s
-107009277952 bytes (107 GB, 100 GiB) copied, 1230 s, 87.0 MB/s
-242229444608 bytes (242 GB, 226 GiB) copied, 3064 s, 79.1 MB/s
-320067338240 bytes (320 GB, 298 GiB) copied, 4438 s, 72.1 MB/s
-dd: error writing '/dev/sdc': No space left on device
-76312+0 records in
-76311+0 records out
-320072933376 bytes (320 GB, 298 GiB) copied, 4459.33 s, 71.8 MB/s
 ```
 
 ***
