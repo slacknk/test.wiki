@@ -1,5 +1,49 @@
 <!-- ####################################################################### -->
 <!-- ####################################################################### -->
+## LVM
+```
+# vgscan 
+  Found volume group "HDD_luks2_lvm2" using metadata type lvm2
+
+# wipefs --offset 0x1fe /dev/HDD_luks2_lvm2/lv*
+wipefs: /dev/HDD_luks2_lvm2/lv1: offset 0x1fe not found
+wipefs: /dev/HDD_luks2_lvm2/lv2: offset 0x1fe not found
+
+# wipefs --all --force /dev/HDD_luks2_lvm2/lv*
+/dev/HDD_luks2_lvm2/lv1: 4 bytes were erased at offset 0x00000000 (xfs): 58 46 53 42
+/dev/HDD_luks2_lvm2/lv2: 4 bytes were erased at offset 0x00000000 (xfs): 58 46 53 42
+```
+```
+# vgchange -an
+  0 logical volume(s) in volume group "HDD_luks2_lvm2" now active
+
+# lvremove -v HDD_luks2_lvm2
+Do you really want to remove and DISCARD logical volume HDD_luks2_lvm2/lv1? [y/n]: y
+  Accepted input: [y]
+  Archiving volume group "HDD_luks2_lvm2" metadata (seqno 3).
+  Releasing logical volume "lv1"
+  Creating volume group backup "/etc/lvm/backup/HDD_luks2_lvm2" (seqno 4).
+  Logical volume "lv1" successfully removed
+Do you really want to remove and DISCARD logical volume HDD_luks2_lvm2/lv2? [y/n]: y
+  Accepted input: [y]
+  Releasing logical volume "lv2"
+  Creating volume group backup "/etc/lvm/backup/HDD_luks2_lvm2" (seqno 5).
+  Logical volume "lv2" successfully removed
+
+# vgremove -v HDD_luks2_lvm2
+  Archiving volume group "HDD_luks2_lvm2" metadata (seqno 5).
+  Removing physical volume "/dev/mapper/luks2_sda" from volume group "HDD_luks2_lvm2"
+  Volume group "HDD_luks2_lvm2" successfully removed
+
+# pvremove -v /dev/mapper/luks2_sda 
+  Labels on physical volume "/dev/mapper/luks2_sda" successfully wiped.
+
+# wipefs --offset 0x1fe /dev/mapper/luks2_sda 
+# wipefs --all --force /dev/mapper/luks2_sda
+```
+
+<!-- ####################################################################### -->
+<!-- ####################################################################### -->
 ## MDADM
 ```
 # for i in {9..1} ; do mdadm --zero-superblock --force /dev/${DISK}${i} ; done
@@ -333,6 +377,6 @@ dd: error writing '/dev/mapper/luks2_sdc1': No space left on device
 512 bytes copied, 0.342474 s, 1.5 kB/s
 ```
 
-***
+
 *****
 <!-- ####################################################################### -->
